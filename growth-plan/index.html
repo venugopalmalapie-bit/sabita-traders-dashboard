@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sabita Traders Growth and Territory Plan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* layout: charcoal masthead, yellow rule, tab strip, one white reading column up to 1180px; RAG colours kept apart from the brand green */
+  --ink:#27251F; --paper:#F6F6F1; --card:#FFFFFF; --line:#D8D9CE; --muted:#5B5A52;
+  --brand:#367C2B; --brand-dark:#1E6B1E; --yellow:#FFDE00;
+  --g:#5BAE5F; --a:#F2B632; --r:#DB6A45; --grey:#C3C6BE; --seq:#1F5F8B;
+  --display:'Oswald','Arial Narrow',Arial,sans-serif; --body:'Source Sans 3',Arial,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.5}
+a{color:var(--brand-dark)}
+h1,h2,h3{font-family:var(--display);font-weight:600;line-height:1.2;text-wrap:balance;margin:0}
+h2{font-size:28px} h3{font-size:20px}
+p{margin:0;max-width:72ch}
+.mast{background:var(--ink);color:#fff;padding:22px 20px 18px}
+.mast .in,.tabs .in,main{max-width:1180px;margin:0 auto}
+.eyebrow{font-family:var(--display);font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:var(--yellow)}
+.mast h1{font-size:34px;margin-top:4px}
+.mast p{color:#E4E4DC;margin-top:6px;font-size:16px}
+.rule{height:5px;background:var(--yellow)}
+.tabs{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.tabs .in{display:flex;gap:4px;overflow-x:auto;padding:0 12px}
+.tabs button{font:600 16px var(--body);background:none;border:0;border-bottom:4px solid transparent;padding:13px 12px 9px;color:var(--muted);cursor:pointer;white-space:nowrap}
+.tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--brand)}
+.tabs button:hover{color:var(--ink)}
+button:focus-visible,a:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--seq);outline-offset:2px}
+main{padding:24px 20px 60px;display:flex;flex-direction:column;gap:22px}
+section.tab{display:none;flex-direction:column;gap:22px}
+section.tab.on{display:flex}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:20px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.grid{display:grid;gap:18px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.lead{font-size:20px;line-height:1.45}
+.q{display:flex;flex-direction:column;gap:4px;border-left:5px solid var(--yellow);padding-left:14px}
+.q b{font-family:var(--display);font-weight:600;font-size:17px;letter-spacing:.02em}
+.big{font-family:var(--display);font-size:44px;line-height:1;font-weight:600}
+.note{font-size:14.5px;color:var(--muted);max-width:none}
+.tag{display:inline-block;font-size:12.5px;font-weight:700;border-radius:999px;padding:2px 9px;border:1px solid var(--line);background:#F1F1EA;white-space:nowrap}
+.tag.own{background:#E3F1E0;border-color:#B9D8B3} .tag.gov{background:#E2ECF5;border-color:#B8CDE2} .tag.calc{background:#FFF6C7;border-color:#E9D97A} .tag.hyp{background:#F7E4DC;border-color:#E5BCAB} .tag.dir{background:#EEE7F5;border-color:#CFC1E1}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15.5px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13.5px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);font-weight:700;white-space:nowrap}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+tr.pick{cursor:pointer} tr.pick:hover td{background:#F4F5EC} tr.sel td{background:#FFF6C7}
+.pill{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:13.5px;border-radius:999px;padding:2px 10px;color:var(--ink);white-space:nowrap}
+.pill.Green{background:var(--g)} .pill.Amber{background:var(--a)} .pill.Red{background:var(--r)} .pill.Grey{background:var(--grey)}
+.conf{display:inline-flex;align-items:center;gap:6px;font-size:14px;white-space:nowrap}
+.dot{width:11px;height:11px;border-radius:50%;border:2px solid var(--ink);display:inline-block}
+.dot.Medium{background:var(--ink)} .dot.Low{background:#fff}
+.mapwrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:18px;align-items:start}
+@media(max-width:860px){.mapwrap{grid-template-columns:1fr} h2{font-size:24px} .mast h1{font-size:27px}}
+#map{width:100%;height:auto;display:block;max-height:78vh}
+#map path.blk{stroke:#fff;stroke-width:2;cursor:pointer}
+#map path.blk:hover{stroke:var(--ink);stroke-width:2.5}
+#map path.blk.sel{stroke:var(--ink);stroke-width:4}
+#map text{font-family:var(--body);font-weight:700;font-size:15px;fill:var(--ink);paint-order:stroke;stroke:#fff;stroke-width:3.5px;stroke-linejoin:round;pointer-events:none;text-anchor:middle}
+#map text.v{font-weight:600;font-size:14px}
+.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+select{font:600 16px var(--body);padding:8px 10px;border:1px solid var(--ink);border-radius:6px;background:#fff;color:var(--ink);max-width:100%}
+label.chk{display:inline-flex;gap:6px;align-items:center;font-size:15px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:14.5px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend.col span{display:block}.legend.col i{margin-right:7px;vertical-align:-2px}
+.sw{width:16px;height:16px;border-radius:3px;display:inline-block;border:1px solid rgba(0,0,0,.25)}
+.kv{display:grid;grid-template-columns:1fr auto;gap:6px 14px;font-size:15.5px}
+.kv div:nth-child(even){text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+.kv .na{font-weight:400;color:var(--muted)}
+.chart svg{width:100%;height:auto;display:block}
+.chart text{font-family:var(--body);fill:var(--ink)}
+.chart .ax{fill:var(--muted);font-size:12.5px}
+.cap{font-size:14.5px;color:var(--muted);max-width:none}
+ol.steps,ul.plain{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px;max-width:76ch}
+.act{border-left:6px solid var(--brand)}
+.act h3 span{color:var(--brand-dark)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px 22px;font-size:15.5px}
+.two b{display:block;font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+footer{max-width:1180px;margin:0 auto;padding:0 20px 40px;font-size:14px;color:var(--muted)}
+</style>
+</head>
+<body>
+<header class="mast"><div class="in">
+  <div class="eyebrow">Sabita Traders · Authorised John Deere dealer · Ganjam district, Odisha</div>
+  <h1>Where should our sales effort go first?</h1>
+  <p>Owner discussion brief · 29 November 2026 · Market data to September 2026, subsidy records to March 2026, our own sales register to 8 October 2026</p>
+</div></header>
+<div class="rule"></div>
+<nav class="tabs" aria-label="Sections"><div class="in" role="tablist" id="tablist"></div></nav>
+
+<main>
+<!-- ============ OWNER BRIEF ============ -->
+<section class="tab" id="t-brief">
+  <div class="card">
+    <p class="lead">This brief uses only evidence we could check. Its purpose is to help you decide which parts of Ganjam to work first, what to change in how we sell, and what records we must start keeping.</p>
+    <div class="grid g3">
+      <div class="q"><b>What is happening?</b><p>Ganjam registered 1,353 farm tractors in the 12 months to September 2026, up from 1,084. Our own register shows 32 sales in the last contract year (Nov 2025 to Oct 2026), up from 22 and 9 in the two years before.</p></div>
+      <div class="q"><b>What does it mean for Sabita?</b><p>We are growing fast, but from a small base. John Deere is about 1 in every 60 tractors registered in the district. A target of 75 needs more than double last year's sales.</p></div>
+      <div class="q"><b>What decision is needed now?</b><p>Three choices: start with two blocks instead of the whole district, lead subsidy buyers with the 5050D, and start one enquiry register that everyone fills in.</p></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>What we know, and what we do not yet know</h2>
+    <div class="scroll"><table>
+      <thead><tr><th>Question</th><th>We know</th><th>We do not know yet</th></tr></thead>
+      <tbody>
+      <tr><td>How big is the market?</td><td>1,353 farm tractors registered, Oct 2025 to Sep 2026 <span class="tag gov">Government</span></td><td>Which block each buyer lives in. Registration data stops at the two RTO offices.</td></tr>
+      <tr><td>How many did we sell?</td><td>32 in the last contract year, 84 since June 2022 <span class="tag own">Our records</span></td><td>Sales before June 2022. The register starts there.</td></tr>
+      <tr><td>Where do buyers live?</td><td>The block of every subsidised tractor buyer: 1,625 tractors over three years <span class="tag gov">Government</span></td><td>The block of buyers who paid cash or took only a loan. They are about one third of the market.</td></tr>
+      <tr><td>How many enquiries become sales?</td><td>Nothing. No enquiry record exists.</td><td>Enquiries, demos, loan rejections and lost sales. Without these we cannot say why a sale is lost.</td></tr>
+      <tr><td>What does a sale earn us?</td><td>Nothing in the files supplied.</td><td>Margin, discount, exchange loss and stock cost for each tractor.</td></tr>
+      <tr><td>Who are the competitors?</td><td>19 other dealer listings on public websites, checked 8 Oct 2026 <span class="tag dir">Listings</span></td><td>Which are active and authorised today. Nobody has visited them. Their sales are unknown.</td></tr>
+      </tbody></table></div>
+  </div>
+
+  <div class="card">
+    <h2>Five findings that matter most</h2>
+    <div class="scroll"><table>
+      <thead><tr><th>Finding</th><th>Number and period</th><th>What it means for the business</th><th>Be careful</th></tr></thead>
+      <tbody>
+      <tr><td><b>1. We sold more than the registration data shows.</b></td><td>Our register: 31 sales from Oct 2025 to Sep 2026, 27 with a Ganjam address. Vahan shows 22 John Deere registrations in the same months. 16 of last year's 32 sales have no registration number in our register. <span class="tag own">Our records</span> <span class="tag gov">Government</span></td><td>Anyone who judges us by registrations sees fewer tractors than we sold. Getting tractors registered quickly may improve how we look.</td><td>We do not know how John Deere scores dealers. A blank in the register may also be a clerk's miss, not a missing registration.</td></tr>
+      <tr><td><b>2. Buyers have moved to 4WD, which is what we sell.</b></td><td>64% of subsidised tractors in 2025-26 were 4WD, up from 35% in 2023-24. In our own register 68 of 84 sales are 4WD. <span class="tag calc">Calculated</span></td><td>We do not need a new product. We need more buyers to see the one we have.</td><td>Covers subsidised sales only.</td></tr>
+      <tr><td><b>3. Our main model gets the smaller subsidy.</b></td><td>Official rule from April 2025: ₹1.2 lakh for 20 to 40 PTO HP, ₹1.5 lakh above 40 PTO HP. Permits show the 5045D on ₹1.2 lakh and the 5050D on ₹1.5 lakh. The 5045D is 39 of our 84 sales. <span class="tag gov">Government</span></td><td>On a subsidy sale the 5045D starts ₹30,000 behind Mahindra's and Swaraj's popular 4WD models. The 5050D does not.</td><td>A subsidy does not guarantee a sale. The farmer must still qualify and get a permit.</td></tr>
+      <tr><td><b>4. Only two blocks are strong on both measures.</b></td><td>Digapahandi and Sanakhemundi are in the top third for subsidised tractor purchases and for named farmers we can visit. <span class="tag calc">Calculated</span></td><td>Start there. Most other blocks are strong on one measure only, so they need a cheaper test first.</td><td>See the Block map. Evidence strength is medium at best everywhere.</td></tr>
+      <tr><td><b>5. We sell in a few months and miss the winter.</b></td><td>23 of our 83 dated sales were in July. Only 4 were in November and December. District subsidised deliveries have a second peak in December and January (347 of 1,625). <span class="tag own">Our records</span> <span class="tag gov">Government</span></td><td>There is winter demand in the district that we are not catching.</td><td>Our sample is small. Delivery month and sale month are not always the same.</td></tr>
+      </tbody></table></div>
+  </div>
+
+  <div class="card">
+    <h2>Decisions and commitments needed from you</h2>
+    <ol class="steps">
+      <li><b>Approve the two-block start</b> (Digapahandi and Sanakhemundi) and the success numbers on the What to do page, or change them before we begin.</li>
+      <li><b>Name one person</b> who writes every enquiry in one register from Monday: date, village and block, model asked for, how they heard of us, what happened.</li>
+      <li><b>Agree to lead subsidy buyers with the 5050D 4WD</b> and to correct the subsidy rule on the website and the quote tool.</li>
+      <li><b>Hand over three records</b>: sale price, discount and margin per tractor for the last 12 months; registration date for each of the 16 open tractors; the latest John Deere owner list (ours stops in September 2023).</li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============ MAP ============ -->
+<section class="tab" id="t-map">
+  <div class="card">
+    <h2 id="mapTitle">Two blocks are strong on both measures; most blocks are strong on only one</h2>
+    <p>Each block is coloured by a rule fixed before the map was drawn. The colour shows how attractive a block looks. The dot shows how strong the evidence is. They are different things: a block can look attractive on weak evidence.</p>
+    <div class="controls">
+      <label for="mode"><b>Show on map:</b></label>
+      <select id="mode">
+        <option value="rag">Opportunity status (Green / Amber / Red)</option>
+        <option value="d26">Subsidised tractors bought, 2025-26</option>
+        <option value="reach">Named farmers we can visit</option>
+        <option value="rate">Subsidised tractors per 1,000 farmers, 2025-26</option>
+        <option value="perha">Subsidised tractors per 1,000 ha of paddy, 2025-26</option>
+        <option value="farmers">Farmers with a Farmer ID</option>
+        <option value="ib">John Deere owners on our list (to Sep 2023)</option>
+        <option value="sales">Our sales placed in the block (Jun 2022 to Oct 2026)</option>
+      </select>
+      <label class="chk"><input type="checkbox" id="showDealers"> Show listed dealers</label>
+    </div>
+    <div class="mapwrap">
+      <div>
+        <svg id="map" role="img" aria-label="Map of the 22 blocks of Ganjam district"></svg>
+        <div class="legend" id="legend"></div>
+        <p class="cap" id="mapCap"></p>
+      </div>
+      <div class="card" id="panel" style="background:#FBFBF7"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>How a block gets its colour</h3>
+    <div class="grid g2">
+      <div>
+        <p><b>Two measures, each sorted into thirds across the 22 blocks.</b></p>
+        <ul class="plain">
+          <li><b>Demand:</b> subsidised tractors supplied to farmers of the block in 2025-26. Source: Odisha FarmDBT records.</li>
+          <li><b>Reachable buyers:</b> farmers we can name who bought a rotavator, power tiller or reaper on subsidy but no tractor. Source: FarmDBT matched to the Farmer ID list.</li>
+        </ul>
+      </div>
+      <div class="legend col" style="flex-direction:column;gap:8px">
+        <span><i class="sw" style="background:var(--g)"></i><b>Green</b>: top third on both. Worth a field effort now.</span>
+        <span><i class="sw" style="background:var(--a)"></i><b>Amber</b>: strong on one, or middling on both. Test cheaply first.</span>
+        <span><i class="sw" style="background:var(--r)"></i><b>Red</b>: bottom third on both. Lower priority for now. It does not mean no buyers.</span>
+        <span><i class="sw" style="background:var(--grey)"></i><b>Grey</b>: a measure is missing. No block is grey today.</span>
+        <span><i class="dot Medium"></i><b>Medium evidence</b>: we have 5 or more owners on our list there, at least one sale placed there since Nov 2024, and under 15% of name matches need checking.</span>
+        <span><i class="dot Low"></i><b>Low evidence</b>: one of those is missing. No block reaches high, because no enquiry record exists.</span>
+      </div>
+    </div>
+    <p class="note"><b>Does the picture change if we measure differently?</b> We tried two other ways. Using the rise in purchases since 2023-24 instead of last year's volume: Beguniapada turns Red and Rangeilunda turns Amber. Using purchases per 1,000 farmers: Chhatrapur turns Amber. Digapahandi and Sanakhemundi stay Green in all three. The two Green blocks are a firm result; the Red ones are not.</p>
+  </div>
+
+  <div class="card">
+    <h3>All 22 blocks, ranked</h3>
+    <p class="note">Tap a row to see that block on the map. “Not measured” means no data exists, not zero.</p>
+    <div class="scroll"><table id="blockTable"></table></div>
+  </div>
+
+  <div class="card">
+    <h3>What kind of coverage fits</h3>
+    <div class="scroll"><table>
+      <thead><tr><th>Rank</th><th>Area</th><th>What to do there</th><th>Why this comes first</th><th>What could change it</th></tr></thead>
+      <tbody>
+      <tr><td>1</td><td>Digapahandi and Sanakhemundi</td><td>Scheduled field visits and demo days from the existing showroom, for 8 weeks</td><td>Top third on both measures. We already have 24 and 27 owners there to host demos. Only 2 located sales in each since 2022.</td><td>If few of the named farmers turn out to own enough land or pass a loan check.</td></tr>
+      <tr><td>2</td><td>Khallikote, Beguniapada, Purushottampur</td><td>Find buyers through our existing owners, village agents and the district mela</td><td>High purchases but few named farmers on our list, so door-to-door visits have less to work from.</td><td>A named list from Vahan or from enquiries.</td></tr>
+      <tr><td>3</td><td>Bhanjanagar and Jagannathprasad</td><td>One scheduled visit day a week from Berhampur, with a local service partner if one can be confirmed</td><td>Purchases grew fastest here (9 to 50 and 6 to 47 in two years) and Bhanjanagar RTO registrations rose from 256 to 438. Travel is long.</td><td>Travel time and service response, which we have not measured.</td></tr>
+      <tr><td>4</td><td>Polasara, Dharakote, Surada, Sheragada, Buguda</td><td>Phone and agent screening of the named farmers before any travel</td><td>Long lists of power tiller and reaper buyers, but fewer tractor purchases so far.</td><td>If screening finds many with land and loan eligibility.</td></tr>
+      </tbody></table></div>
+    <p class="note"><b>A new showroom or a permanent second outlet is not supported by this evidence.</b> We have no enquiry counts, no travel or service times and no cost figures for any block. Many farmers or few listed dealers in a block is not proof that a showroom would pay. The pilot on the What to do page is the cheaper way to find out.</p>
+  </div>
+</section>
+
+<!-- ============ SABITA ============ -->
+<section class="tab" id="t-sabita">
+  <div class="card">
+    <h2>Our sales have grown from 9 to 32 a year in three years</h2>
+    <p>This page uses our own sales register (84 tractors, 8 June 2022 to 8 October 2026) and John Deere's list of owners in our area (346 tractors sold up to September 2023). A contract year runs November to October.</p>
+    <div class="grid g2">
+      <div class="chart" id="c-coy"></div>
+      <div class="chart" id="c-smonth"></div>
+    </div>
+    <p class="cap">What to notice: sales more than doubled in 2024-25 and grew again last year. July is our one big month. The first year shown is incomplete because the register starts in June 2022. Counts include 6 tractors passed to other dealers and 4 sold outside Ganjam.</p>
+  </div>
+  <div class="grid g2">
+    <div class="card"><h3>What we sell: mostly the 5045D, mostly 4WD</h3><div class="chart" id="c-model"></div><p class="cap">68 of 84 tractors were 4WD. Model families group PowerPro, GearPro and version names together. Source: our sales register.</p></div>
+    <div class="card"><h3>How buyers pay: not written down for 37 of 84 sales</h3><div class="chart" id="c-route"></div><p class="cap">Where it is recorded, most buyers used a lender. The blanks are mostly recent sales (33 of the last 54), so we cannot yet say which lenders approve our customers.</p></div>
+  </div>
+  <div class="grid g2">
+    <div class="card"><h3>Where our buyers live: known for 56 of 84 sales</h3><div class="chart" id="c-place"></div><p class="cap">Blocks were read from the address written in the register. 14 addresses say Ganjam but not which block. Block counts are therefore a minimum, not a full picture.</p></div>
+    <div class="card"><h3>Older owners are a ready list for replacement talks</h3>
+      <div class="grid g3">
+        <div><div class="big">346</div><p>John Deere tractors on the owner list, sold 2008 to Sep 2023</p></div>
+        <div><div class="big">211</div><p>were 8 or more years old in Oct 2023</p></div>
+        <div><div class="big">106</div><p>had no service recorded in the year before Oct 2023</p></div>
+      </div>
+      <div class="chart" id="c-ibyear"></div>
+      <p class="cap">The list includes tractors sold under the earlier John Deere dealership. It stops in September 2023, so three years of owners are missing. 320 of the 346 could be placed in a Ganjam block.</p></div>
+  </div>
+  <div class="card">
+    <h3>What these records cannot tell us</h3>
+    <ul class="plain">
+      <li><b>Enquiries, demos and lost sales:</b> none recorded. We cannot work out the share of enquiries that become sales, or where buyers drop out.</li>
+      <li><b>Time from enquiry to delivery:</b> no enquiry date or delivery date. Only the sale date.</li>
+      <li><b>Money left from each sale after direct costs:</b> no price, discount, exchange or margin columns.</li>
+      <li><b>Which salesperson or source brought the buyer:</b> not recorded.</li>
+      <li><b>Service and parts income:</b> no service records after October 2023.</li>
+    </ul>
+    <p class="note">Until these exist, we cannot say which step in our own process loses the most sales. That is why the first action is to start keeping the register.</p>
+  </div>
+</section>
+
+<!-- ============ MARKET ============ -->
+<section class="tab" id="t-market">
+  <div class="card">
+    <h2>The district bought 1,353 tractors last year; three brands took four out of five</h2>
+    <p>Registrations at the two RTO offices, farm tractors only. A registration is not a sale by us, and the RTO office is not always where the buyer lives.</p>
+    <div class="grid g2">
+      <div class="chart" id="c-vmonth"></div>
+      <div class="chart" id="c-vbrand"></div>
+    </div>
+    <p class="cap">What to notice: Bhanjanagar RTO grew from 256 to 438 (up 71%), much faster than Ganjam RTO (828 to 915, up 11%). John Deere went from 20 to 22 while the market added 269. Source: Vahan public dashboard, captured 7 October 2026 from screen tables, not an official file.</p>
+  </div>
+  <div class="grid g2">
+    <div class="card"><h3>Subsidised purchases doubled in 2025-26 and moved to 4WD</h3><div class="chart" id="c-dbt"></div><p class="cap">Tractors supplied to Ganjam farmers under the state subsidy scheme. These are completed supplies, not applications. Source: Odisha FarmDBT records, pulled 27 to 28 November 2026. 4WD is read from the model name.</p></div>
+    <div class="card"><h3>In subsidised sales, John Deere took 17 of 1,625</h3><div class="chart" id="c-dbtbrand"></div><p class="cap">Three financial years, 2023-24 to 2025-26. Unlike registrations, these records show the buyer's block, model and bill amount.</p></div>
+  </div>
+  <div class="card">
+    <h3>When tractors move: the district has two seasons, we have one</h3>
+    <div class="grid g3">
+      <div class="chart" id="c-s1"></div><div class="chart" id="c-s2"></div><div class="chart" id="c-s3"></div>
+    </div>
+    <p class="cap">Each chart adds up all years in its own source, by calendar month. Registration can follow a sale by weeks or months, so the three charts are not expected to match exactly. What to notice: the district has a winter rise in December and January that barely appears in our own sales.</p>
+  </div>
+  <div class="card">
+    <h3>The subsidy rule, checked against the official document</h3>
+    <div class="scroll"><table>
+      <thead><tr><th>Tractor size</th><th>Highest subsidy for small, marginal, SC/ST and women farmers (50%)</th><th>What the 2025-26 permits show</th></tr></thead>
+      <tbody>
+        <tr><td>Above 20 and up to 40 PTO HP (2WD row)</td><td class="n">₹1,20,000</td><td>John Deere 5045D, 5105, 5039D; Swaraj 735 FE; Sonalika DI-740</td></tr>
+        <tr><td>Above 40 and up to 70 PTO HP (2WD and 4WD)</td><td class="n">₹1,50,000</td><td>John Deere 5050D; Mahindra Yuvo Tech+ 575 4WD; Swaraj 744 FE 4X4 and 742 XT; TAFE MF 246 4WD</td></tr>
+      </tbody></table></div>
+    <p class="note">PTO HP is the power at the shaft that drives implements. It is lower than the engine HP printed on the bonnet. Our website, listings and quote tool currently say “₹1.2 lakh up to 48 HP, ₹1.5 lakh from 50 HP”, which is not how the rule is written. The amount for other farmers (40% rate) could not be read clearly from the scanned document. Source: <a href="https://ofmrdc.odisha.gov.in/permanentFiles/13562.pdf">Pattern of Assistance with effect from April 2025, Government of Odisha</a>. This is the farm mechanisation DBT scheme for individual farmers. It is separate from MKUY, which supports enterprises such as agro-service centres.</p>
+  </div>
+</section>
+
+<!-- ============ TARGETS ============ -->
+<section class="tab" id="t-targets">
+  <div class="card">
+    <h2>75 tractors means selling more than twice what we sold last year</h2>
+    <p>We can now compare the targets with our own sales. We still cannot test whether they are affordable, because we have no enquiry, margin or stock figures.</p>
+    <div class="grid g2">
+      <div class="chart" id="c-target"></div>
+      <div class="scroll"><table>
+        <thead><tr><th>Measure</th><th class="n">Last year</th><th class="n">75 target</th><th class="n">100 target</th></tr></thead>
+        <tbody>
+          <tr><td>Tractors in the contract year</td><td class="n">32</td><td class="n">75</td><td class="n">100</td></tr>
+          <tr><td>Times last year's sales</td><td class="n">1.0</td><td class="n">2.3</td><td class="n">3.1</td></tr>
+          <tr><td>Average a month</td><td class="n">2.7</td><td class="n">6.3</td><td class="n">8.3</td></tr>
+          <tr><td>Share of 1,353 registrations</td><td class="n">2.4%</td><td class="n">5.5%</td><td class="n">7.4%</td></tr>
+        </tbody></table></div>
+    </div>
+    <p class="cap">Our best single month so far was 7 tractors (April 2026). The 75 target needs close to that every month, including the months where we now sell 0 to 2. The share row assumes the market stays at 1,353 and that every sale is registered in Ganjam; last year's 2.4% uses all 32 sales, while Vahan shows 1.6%.</p>
+  </div>
+  <div class="card">
+    <h3>Four ways next year could go</h3>
+    <div class="scroll"><table>
+      <thead><tr><th>Case</th><th>Assumption</th><th class="n">Tractors</th><th>What would have to be true</th></tr></thead>
+      <tbody>
+        <tr><td>Downside</td><td>No growth</td><td class="n">32</td><td>Nothing changes in how we sell.</td></tr>
+        <tr><td>Same growth as last year</td><td>Up 45%, as from 22 to 32</td><td class="n">46</td><td>Last year's momentum simply continues.</td></tr>
+        <tr><td>Base target</td><td>Owner's 75</td><td class="n">75</td><td>About 43 extra sales. Winter months must reach 5 to 6 each.</td></tr>
+        <tr><td>Stretch target</td><td>Owner's 100, the bonus level</td><td class="n">100</td><td>About 68 extra sales. Every month must beat our best month ever.</td></tr>
+      </tbody></table></div>
+    <p class="note">These are illustrations, not forecasts. One example of what we cannot yet calculate: if 1 in 5 enquiries became a sale, 75 tractors would need 375 enquiries a year, about 7 a week. We do not know our real figure because enquiries are not recorded. Stock, staff, service and cash needs are also unknown; subsidy money reaching the dealer about 90 days late (as you have told us) means more subsidy sales tie up more cash.</p>
+  </div>
+</section>
+
+<!-- ============ ACTIONS ============ -->
+<section class="tab" id="t-actions">
+  <div class="card">
+    <h2>Four actions, in order. Each starts as a small test.</h2>
+    <p>These were chosen for the strength of the evidence, how much is in your control, low cost, and how easily each can be stopped. The success numbers are proposals for you to confirm or change before starting, not after.</p>
+    <div class="scroll"><table>
+      <thead><tr><th>#</th><th>Action</th><th>Likely benefit</th><th>Effort and cost</th><th>Strength of evidence</th><th>Main risk</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>Keep one enquiry register</td><td>Shows where sales are lost. Needed before any bigger decision.</td><td>Very low. One person, 10 minutes a day.</td><td>High that we need it. No record exists.</td><td>Staff stop filling it in.</td></tr>
+        <tr><td>2</td><td>Two-block field test</td><td>New bookings from named farmers and old owners.</td><td>Medium. Two people, fuel, one demo tractor, 8 weeks.</td><td>Medium. Both blocks Green under three ways of scoring.</td><td>Named farmers may lack land or loan eligibility.</td></tr>
+        <tr><td>3</td><td>Lead subsidy buyers with the 5050D 4WD</td><td>Removes a ₹30,000 disadvantage on subsidy sales.</td><td>Low. Sales talk, website and quote tool wording.</td><td>High on the rule. Unknown on how many buyers switch.</td><td>The 5050D costs more; stock may not be on hand.</td></tr>
+        <tr><td>4</td><td>Get every sold tractor registered quickly</td><td>Registration data would show our true sales.</td><td>Low. A weekly check of open registrations.</td><td>Medium. 16 blanks in our register, 31 sales against 22 registrations.</td><td>We do not know how John Deere uses this data.</td></tr>
+      </tbody></table></div>
+  </div>
+
+  <div class="card act"><h3><span>1.</span> Keep one enquiry register, starting now</h3>
+    <div class="two">
+      <div><b>What</b>One book or sheet at the showroom. Every enquiry gets a line: date, village and block, model asked for, how they heard of us, demo given or not, loan applied or not, result, and the reason if lost.</div>
+      <div><b>Evidence</b>No enquiry, demo or lost-sale record exists. Payment route is blank for 37 of 84 sales.</div>
+      <div><b>Proven or assumed</b>Proven: the gap exists. Assumed: that the reasons for lost sales will point to something fixable.</div>
+      <div><b>Small test</b>8 weeks. Success: at least 9 in 10 enquiries have a result written in.</div>
+      <div><b>Who and when</b>One named showroom staff member, checked weekly by the owner or his nephew.</div>
+      <div><b>Early sign and final result</b>Early: number of lines per week. Final: the share of enquiries that become sales, by block and by source.</div>
+      <div><b>Rule</b>Continue if kept up. If entries stop for a week, the owner asks why that day.</div>
+    </div></div>
+
+  <div class="card act"><h3><span>2.</span> Test field selling in Digapahandi and Sanakhemundi for 8 weeks</h3>
+    <div class="two">
+      <div><b>What</b>Visit named farmers village by village, starting with those who already own a tractor (41 and 40 farmers). Hold demo days with a 5050D 4WD and a 5045D 4WD. Ask our 51 existing owners in the two blocks to host and to refer.</div>
+      <div><b>Evidence</b>76 and 57 subsidised tractors bought there in 2025-26. 174 and 198 named farmers. John Deere took 3 of the 266 subsidised tractors in three years.</div>
+      <div><b>Proven or assumed</b>Proven: farmers there buy tractors and we can name likely buyers. Assumed: that visits and demos will turn them towards John Deere.</div>
+      <div><b>Cost to measure</b>Staff days, fuel, demo tractor running cost, any agent commission.</div>
+      <div><b>Track weekly</b>Farmers met, demos, loan applications, bookings, deliveries, travel hours.</div>
+      <div><b>Proposed success numbers</b>Across both blocks in 8 weeks: 60 farmers met, 15 demos, 4 bookings. We sold 4 located tractors there in four years, so 4 in 8 weeks would be a clear change.</div>
+      <div><b>Rule</b>4 or more bookings: add Khallikote and Purushottampur. 1 to 3: continue 4 more weeks and review the lost reasons. None after 30 farmers met: stop and rethink.</div>
+      <div><b>Who</b>Two field sales staff, one per block, reporting weekly.</div>
+    </div></div>
+
+  <div class="card act"><h3><span>3.</span> Lead subsidy buyers with the 5050D 4WD and fix the subsidy wording</h3>
+    <div class="two">
+      <div><b>What</b>When a buyer plans to use the subsidy, quote the 5050D 4WD first. Correct the rule on the website, listings and quote tool to 40 PTO HP. Ask John Deere whether a 5045D version can qualify for the higher amount, or for support to close the gap.</div>
+      <div><b>Evidence</b>Official rule and 2025-26 permits. Of John Deere's 17 subsidised tractors in three years, only 3 were the 5045D, though it is 39 of our 84 sales.</div>
+      <div><b>Proven or assumed</b>Proven: the ₹30,000 difference. Assumed: that it is a reason subsidy buyers choose other brands. Lost-sale reasons from action 1 will test this.</div>
+      <div><b>Small test</b>8 weeks alongside action 2. Compare subsidy bookings by model with last year.</div>
+      <div><b>Early sign and final result</b>Early: share of subsidy quotes given on the 5050D. Final: subsidised John Deere tractors in the 2026-27 FarmDBT records.</div>
+      <div><b>Rule</b>Keep if subsidy bookings rise. If buyers reject the 5050D on price, record it and take that evidence to John Deere.</div>
+    </div></div>
+
+  <div class="card act"><h3><span>4.</span> Get every sold tractor registered, and watch the gap weekly</h3>
+    <div class="two">
+      <div><b>What</b>List the 16 tractors from last year with no registration number in our register. Confirm which are truly unregistered, and why. From now on, note sale date and registration date for each tractor.</div>
+      <div><b>Evidence</b>31 sales against 22 John Deere registrations in the same 12 months.</div>
+      <div><b>Proven or assumed</b>Proven: the gap in the records. Assumed: that John Deere and others judge us partly on registrations.</div>
+      <div><b>Small test</b>4 weeks to clear the list of 16.</div>
+      <div><b>Early sign and final result</b>Early: open registrations older than 30 days. Final: John Deere registrations in Vahan close to our own sales count.</div>
+      <div><b>Rule</b>If most blanks are clerical, fix the register and stop. If they are real, keep the weekly check.</div>
+    </div></div>
+
+  <div class="card">
+    <h3>Suggested order</h3>
+    <div class="scroll"><table>
+      <thead><tr><th>When</th><th>What happens</th></tr></thead>
+      <tbody>
+        <tr><td>First 30 days</td><td>Enquiry register running. List of 16 open registrations cleared. Subsidy wording corrected. Two-block test begins in time for the December to January season and the district mela.</td></tr>
+        <tr><td>By 60 days</td><td>Two-block test reviewed against the agreed numbers. First count of enquiries by block and by source.</td></tr>
+        <tr><td>By 90 days</td><td>Decide whether to extend to more blocks. Redraw this map with enquiry data, which would let evidence strength rise above medium.</td></tr>
+      </tbody></table></div>
+    <p class="note">Exact dates depend on when the new field sales staff join, which this evidence does not tell us.</p>
+  </div>
+</section>
+
+<!-- ============ CHECK ============ -->
+<section class="tab" id="t-check">
+  <div class="card">
+    <h2>The October dashboard's numbers hold; three of its gaps can now be partly filled</h2>
+    <p>Every figure on the earlier dashboard was recalculated from its own data table of 393 rows. The research brief was checked against original documents where they could be opened.</p>
+    <div class="scroll"><table>
+      <thead><tr><th>Earlier statement</th><th>Result of the check</th></tr></thead>
+      <tbody>
+        <tr><td>1,353 registrations, up from 1,084 (+24.8%)</td><td><b>Holds.</b> Recalculated from the monthly rows.</td></tr>
+        <tr><td>John Deere 22 against 20; share 1.63% against 1.85%</td><td><b>Holds as registrations.</b> But our register shows 31 sales in the same 12 months, so this is not our sales figure.</td></tr>
+        <tr><td>Ganjam RTO 915 against 828; Bhanjanagar RTO 438 against 256</td><td><b>Holds.</b></td></tr>
+        <tr><td>Swaraj 442, Mahindra 336, Sonalika 291, TAFE 190</td><td><b>Holds.</b> Shares 32.67%, 24.83%, 21.51%, 14.04% recalculated.</td></tr>
+        <tr><td>July and August are 28.85% of two years' registrations</td><td><b>Holds</b> (703 of 2,437).</td></tr>
+        <tr><td>Opportunity score 310 and 137</td><td><b>Arithmetic holds, but not used here.</b> It is only the leader's units minus John Deere's. It says nothing about which block or which buyers.</td></tr>
+        <tr><td>Block-level market size is not available</td><td><b>Now partly available.</b> Subsidy records give the buyer's block for 1,625 tractors. Cash and loan-only buyers are still unknown by block.</td></tr>
+        <tr><td>Sabita sales by location are not available</td><td><b>Now partly available.</b> 56 of 84 register entries could be placed in a block.</td></tr>
+        <tr><td>75 and 100 targets not checked against sales history</td><td><b>Now checked.</b> See the 75 / 100 target page. Affordability is still unknown.</td></tr>
+        <tr><td>20 competitor listings, checked 8 October 2026</td><td><b>Unchanged and still unverified.</b> Besides our own: 13 listed, 5 need confirmation, 1 is the old John Deere listing. None visited.</td></tr>
+        <tr><td>Research brief: tractor subsidy capped at ₹1.2 lakh and ₹1.5 lakh, split at 40 PTO HP</td><td><b>Confirmed</b> against the official pattern of assistance. The brief took it from an MKUY presentation; the DBT document says the same.</td></tr>
+        <tr><td>Research brief: about ₹120 crore a month sent home by migrants</td><td><b>Source corrected.</b> The figure is in a Gram Vikas and CMID profile for the period before March 2020, not in the paper the brief cited. It is an old estimate, used as background only.</td></tr>
+        <tr><td>Research brief: migration, sand haulage, custom hiring, used tractors, cyclones</td><td><b>Background only.</b> None has block-level counts or a proven link to tractor sales, so none is used to colour the map or to justify an action.</td></tr>
+      </tbody></table></div>
+  </div>
+  <div class="card">
+    <h3>Two corrections to our own earlier work</h3>
+    <ul class="plain">
+      <li><b>4WD share:</b> the workbook of 27 November counted 46% for 2025-26 because it missed models written “4X4”. The corrected figure is 64%.</li>
+      <li><b>Town permits:</b> the block chart in the report of 29 November placed Kodala town permits in Kabisuryanagar and Rambha town permits in Khallikote. They belong to Beguniapada and Ganjam blocks. This dashboard uses the corrected counts (for 2025-26: Khallikote 79, Beguniapada 54, Ganjam 29, Kabisuryanagar 26).</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ SOURCES ============ -->
+<section class="tab" id="t-sources">
+  <div class="card">
+    <h2>Where each number comes from</h2>
+    <div class="scroll"><table>
+      <thead><tr><th>Source</th><th>Kind</th><th>What one row is</th><th>Period and size</th><th>Limits</th></tr></thead>
+      <tbody>
+        <tr><td>Sabita sales register (JOHN DEERE TRACTOR DATA 2024)</td><td><span class="tag own">Our records</span></td><td>One tractor sold</td><td>8 Jun 2022 to 8 Oct 2026; 84 rows, 1 without a date</td><td>No price, margin, enquiry or salesperson. Payment route blank for 37. Address is free text.</td></tr>
+        <tr><td>John Deere owner list (Tractor Population)</td><td><span class="tag own">Our records</span> from John Deere</td><td>One tractor in the field</td><td>Sold 2008 to Sep 2023; 346 tractors</td><td>Three years out of date. Uses tehsil, which we matched to block by name. 26 are outside Ganjam or blank.</td></tr>
+        <tr><td>Escorts register (Krishna Motors)</td><td><span class="tag own">Our records</span></td><td>One Escorts tractor sold</td><td>2016 to 2021; 96 rows, many dates blank</td><td>Earlier business and brand. Not used in any figure here.</td></tr>
+        <tr><td><a href="https://analytics.parivahan.gov.in/analytics/vahanpublicreport">Vahan public dashboard</a></td><td><span class="tag gov">Government</span></td><td>Registrations by month, RTO and maker</td><td>Oct 2024 to Sep 2026; captured 7 Oct 2026</td><td>Copied from screen tables. No buyer village or block. Farm tractor class only; 10 commercial tractors were registered separately.</td></tr>
+        <tr><td><a href="https://odishafarmmachinery.nic.in/">Odisha FarmDBT</a> supply records</td><td><span class="tag gov">Government</span></td><td>One machine supplied on subsidy</td><td>Tractors 2023-24 to 2025-26 (1,625); implements 2024-25 to 2025-26; pulled 27 to 28 Nov 2026</td><td>Subsidised supplies only. One block's 2023-24 file would not load. 18 town permits placed in their parent block.</td></tr>
+        <tr><td>AgriSnet Odisha Farmer ID list</td><td><span class="tag gov">Government</span></td><td>One farmer with a generated ID</td><td>22 blocks; 292,618 farmers after removing 6,281 groups; pulled 27 to 28 Nov 2026</td><td>A Farmer ID is not purchase intent. Matching to permits is by name and village: 97.6% matched, 415 need checking.</td></tr>
+        <tr><td><a href="https://ofmrdc.odisha.gov.in/permanentFiles/13562.pdf">Pattern of Assistance, April 2025</a></td><td><span class="tag gov">Government</span></td><td>Subsidy rate and cap per machine type</td><td>In force from April 2025</td><td>Scanned; one column unreadable.</td></tr>
+        <tr><td>Paddy area by block (DES Odisha 2017-18, in the <a href="http://www.msmedicuttack.gov.in/annualreport/GANJAM%20DIPS.pdf">MSME-DI district survey</a>)</td><td><span class="tag gov">Government</span></td><td>One block</td><td>2017-18</td><td>Old. The same table's net sown area adds up to less than its paddy area, so net sown area is not used.</td></tr>
+        <tr><td>Dealer listings (brand locators, Tractor Junction, Google Maps, Justdial)</td><td><span class="tag dir">Listings</span></td><td>One listed outlet</td><td>Checked 8 Oct 2026; 20 entries including our own</td><td>A listing is not proof of an active authorised dealer or of any sales.</td></tr>
+        <tr><td>Block boundaries (Bhuvan, through india-geodata)</td><td><span class="tag gov">Government</span></td><td>One block outline</td><td>Vintage not stated</td><td>For drawing only. Not a dealer territory.</td></tr>
+      </tbody></table></div>
+  </div>
+  <div class="card">
+    <h3>How each measure is worked out</h3>
+    <div class="scroll"><table>
+      <thead><tr><th>Measure</th><th>In plain words</th><th>How</th></tr></thead>
+      <tbody>
+        <tr><td>Contract-year sales</td><td>Tractors we sold from November to the next October</td><td>Count of register rows by first sale date</td></tr>
+        <tr><td>Subsidised tractors, 2025-26</td><td>Tractors supplied on subsidy to farmers of a block, April 2025 to March 2026</td><td>Count of FarmDBT tractor permits by block</td></tr>
+        <tr><td>Named farmers we can visit</td><td>Farmers who bought a rotavator, power tiller or reaper on subsidy and no tractor on subsidy</td><td>FarmDBT permits matched to Farmer IDs; groups removed</td></tr>
+        <tr><td>Per 1,000 farmers</td><td>How often farmers in a block bought a subsidised tractor last year</td><td>Subsidised tractors 2025-26 ÷ Farmer IDs × 1,000. Yearly purchases, not tractors owned.</td></tr>
+        <tr><td>Per 1,000 ha of paddy</td><td>The same, against paddy land</td><td>Subsidised tractors 2025-26 ÷ paddy area 2017-18 × 1,000</td></tr>
+        <tr><td>Opportunity status</td><td>Green, Amber or Red</td><td>Thirds of the 22 blocks on demand and on named farmers. Rule on the Block map page.</td></tr>
+        <tr><td>Evidence strength</td><td>How strongly the evidence supports the colour</td><td>Medium or Low, by the three tests on the Block map page</td></tr>
+      </tbody></table></div>
+  </div>
+  <div class="grid g2">
+    <div class="card"><h3>Words used here</h3>
+      <ul class="plain">
+        <li><b>Registration:</b> the tractor's entry at the RTO office. It can come weeks after the sale.</li>
+        <li><b>Subsidised supply:</b> a tractor delivered with government subsidy through the FarmDBT portal.</li>
+        <li><b>PTO HP:</b> power at the shaft that drives implements. Lower than engine HP.</li>
+        <li><b>Conversion rate:</b> the share of enquiries that become sales.</li>
+        <li><b>Contribution:</b> money left from a sale after its direct costs.</li>
+        <li><b>Evidence strength (confidence):</b> how strongly the evidence supports a conclusion.</li>
+        <li><b>Pilot:</b> a small, time-limited test with a success number agreed in advance.</li>
+        <li><b>RAG:</b> Red, Amber, Green.</li>
+      </ul></div>
+    <div class="card"><h3>What could not be verified</h3>
+      <ul class="plain">
+        <li>How John Deere ranks its dealers.</li>
+        <li>The subsidy cap for farmers on the 40% rate.</li>
+        <li>Whether each listed competitor is active and authorised today.</li>
+        <li>The block of cash and loan-only buyers.</li>
+        <li>Whether the 16 blank registration numbers are real gaps or clerical.</li>
+        <li>Local loan terms, hire rates, and used-tractor sale prices.</li>
+        <li>Any link between migration, floods or sand haulage and tractor sales in Ganjam.</li>
+      </ul>
+      <p class="note">Privacy: this page shows no farmer or customer names, phone numbers or addresses. The named lists are kept in a separate workbook for the sales team.</p></div>
+  </div>
+</section>
+</main>
+<footer>Prepared 29 November 2026 for M Krishna Reddy, Sabita Traders. Figures are counts from the sources named beside each chart. Facts, calculations and assumptions are labelled separately.</footer>
+
+<script>
+const D={"dbt_year":[{"fy":"2023-24","units":333,"w4":116,"hi":210,"median_bill":748068.0},{"fy":"2024-25","units":413,"w4":193,"hi":314,"median_bill":801815.0},{"fy":"2025-26","units":879,"w4":561,"hi":681,"median_bill":867618.0}],"dbt_brand":[{"brand":"Swaraj","2023-24":101,"2024-25":120,"2025-26":287},{"brand":"Mahindra","2023-24":101,"2024-25":140,"2025-26":246},{"brand":"Sonalika","2023-24":87,"2024-25":108,"2025-26":199},{"brand":"TAFE/Massey","2023-24":20,"2024-25":24,"2025-26":110},{"brand":"John Deere","2023-24":4,"2024-25":2,"2025-26":11},{"brand":"Others","2023-24":20,"2024-25":19,"2025-26":26}],"dbt_month":[167,108,107,89,52,97,160,262,157,132,114,180],"dbt_month_missing":0,"sabita":{"rows":84,"first":"2022-06-08","last":"2026-10-08","undated":1,"by_coy":[{"coy":"2021-22","units":11,"trade":3,"outside":1},{"coy":"2022-23","units":9,"trade":0,"outside":0},{"coy":"2023-24","units":9,"trade":0,"outside":0},{"coy":"2024-25","units":22,"trade":3,"outside":1},{"coy":"2025-26","units":32,"trade":0,"outside":2}],"by_month":[5,5,11,11,3,9,23,5,4,3,2,2],"monthly":[{"ym":"2022-06","units":3},{"ym":"2022-07","units":4},{"ym":"2022-08","units":2},{"ym":"2022-09","units":1},{"ym":"2022-10","units":1},{"ym":"2022-11","units":1},{"ym":"2022-12","units":1},{"ym":"2023-01","units":1},{"ym":"2023-03","units":2},{"ym":"2023-04","units":1},{"ym":"2023-06","units":1},{"ym":"2023-07","units":2},{"ym":"2024-01","units":1},{"ym":"2024-04","units":1},{"ym":"2024-06","units":1},{"ym":"2024-07","units":5},{"ym":"2024-10","units":1},{"ym":"2024-11","units":1},{"ym":"2025-01","units":2},{"ym":"2025-02","units":4},{"ym":"2025-03","units":3},{"ym":"2025-04","units":2},{"ym":"2025-06","units":1},{"ym":"2025-07","units":6},{"ym":"2025-08","units":2},{"ym":"2025-09","units":1},{"ym":"2025-12","units":1},{"ym":"2026-01","units":1},{"ym":"2026-02","units":1},{"ym":"2026-03","units":6},{"ym":"2026-04","units":7},{"ym":"2026-05","units":3},{"ym":"2026-06","units":3},{"ym":"2026-07","units":6},{"ym":"2026-08","units":1},{"ym":"2026-09","units":2},{"ym":"2026-10","units":1}],"model":[{"model":"5045D","units":39},{"model":"5105","units":20},{"model":"5050D","units":13},{"model":"5039D","units":11},{"model":"5042D","units":1}],"drive":{"4WD":68,"2WD":16},"route":{"Not recorded":37,"Bank / other lender":25,"John Deere Financial":14,"Cash":8},"route_recent":{"Not recorded":33,"Bank / other lender":12,"John Deere Financial":6,"Cash":3},"place":{"Ganjam district, block unclear":14,"Other dealer / trade":6,"Outside Ganjam":4,"Not stated":4},"oct25_sep26":31,"oct25_sep26_ganjam":27,"regd_blank_recent":16,"n_2526":32},"ib":{"total":346,"in_ganjam":320,"outside_or_blank":26,"age8":211,"oow":265,"no_service_1y":106,"last_sale":"2023-09-29","by_year":{"2008":1,"2010":24,"2011":60,"2012":36,"2013":43,"2014":29,"2015":18,"2016":17,"2017":27,"2018":14,"2019":27,"2020":20,"2021":13,"2022":10,"2023":7},"model":[{"model":"5038D","units":141},{"model":"5042D","units":50},{"model":5105,"units":47},{"model":"5039D","units":30},{"model":"5045D","units":29},{"model":"5103S","units":11}],"median_hours":4810.0},"dealers":[{"name":"Sabita Traders","brand":"John Deere","status":"Sabita","block":"Rangeilunda","lat":19.3077889,"lon":84.8460262},{"name":"Balaji Motors","brand":"Mahindra","status":"Listed","block":"Rangeilunda","lat":19.2670615,"lon":84.7738198},{"name":"Padmalaya Tractors","brand":"Swaraj","status":"Listed","block":"Rangeilunda","lat":19.3262528,"lon":84.7669549},{"name":"Sree Achyut Automobiles","brand":"Sonalika","status":"Listed","block":"Rangeilunda","lat":19.2670231,"lon":84.7731524},{"name":"Jay Laxmi Agro Agency","brand":"Powertrac","status":"Listed","block":"Chhatrapur","lat":19.3242325,"lon":84.8740079},{"name":"Jagat Janani Automotives","brand":"Solis Yanmar","status":"Listed","block":"Kukudakhandi","lat":19.330841,"lon":84.807374},{"name":"Utkal Motors","brand":"Eicher","status":"Listed","block":"Rangeilunda","lat":19.309608,"lon":84.847836},{"name":"Sree Balaji Motors","brand":"Mahindra","status":"Listed","block":"Aska","lat":19.6217917,"lon":84.6603698},{"name":"Usha Kiran Agencies","brand":"New Holland","status":"Listed","block":"Rangeilunda","lat":19.319472,"lon":84.784444},{"name":"Bhubaneswari Motors","brand":"Swaraj","status":"Listed","block":"Bhanjanagar","lat":19.9278834,"lon":84.5683715},{"name":"Vivekananda Enterprises","brand":"Swaraj","status":"Listed","block":"Dharakote","lat":19.5996261,"lon":84.6325974},{"name":"Saroj Tractors","brand":"Sonalika","status":"Listed","block":"Bhanjanagar","lat":19.932634,"lon":84.5693597},{"name":"Arya Mototech Private Limited","brand":"Massey Ferguson","status":"Listed","block":"Sheragada","lat":19.53012,"lon":84.709931},{"name":"Deutz-Fahr Tractor Showroom","brand":"Deutz-Fahr","status":"Listed","block":"Aska","lat":19.6246796,"lon":84.6853706},{"name":"Anuradha Tractors","brand":"Kubota","status":"Needs confirmation","block":"Rangeilunda","lat":19.3193663,"lon":84.7849421},{"name":"Mahindra tractor showroom Bhanjanagar","brand":"Mahindra","status":"Needs confirmation","block":"Bhanjanagar","lat":19.9319452,"lon":84.569038},{"name":"Rashmi Agro","brand":"VST","status":"Needs confirmation","block":"Rangeilunda","lat":19.3206686,"lon":84.7717282},{"name":"Arya Automobiles","brand":"Massey Ferguson","status":"Needs confirmation","block":"Rangeilunda","lat":19.3187804,"lon":84.8624133},{"name":"Ashok Motors","brand":"Massey Ferguson","status":"Needs confirmation","block":"Aska","lat":19.6103529,"lon":84.6693719},{"name":"Sree Keshab Motors","brand":"John Deere","status":"Other JD listing","block":"Rangeilunda","lat":19.3198745,"lon":84.8633568}],"vahan":{"by_brand":[{"brand":"Swaraj","latest":442,"prior":359,"od07":330,"od32":112},{"brand":"Mahindra","latest":336,"prior":282,"od07":197,"od32":139},{"brand":"Sonalika","latest":291,"prior":283,"od07":196,"od32":95},{"brand":"TAFE/Massey","latest":190,"prior":90,"od07":107,"od32":83},{"brand":"Eicher","latest":28,"prior":15,"od07":27,"od32":1},{"brand":"Escorts Kubota","latest":12,"prior":30,"od07":11,"od32":1},{"brand":"John Deere","latest":22,"prior":20,"od07":20,"od32":2},{"brand":"New Holland","latest":29,"prior":5,"od07":25,"od32":4},{"brand":"Others","latest":3,"prior":0,"od07":2,"od32":1}],"monthly":[{"m":"2024-10","od07":41,"od32":6,"jd":0},{"m":"2024-11","od07":55,"od32":15,"jd":2},{"m":"2024-12","od07":59,"od32":18,"jd":2},{"m":"2025-01","od07":37,"od32":12,"jd":1},{"m":"2025-02","od07":34,"od32":11,"jd":0},{"m":"2025-03","od07":66,"od32":28,"jd":0},{"m":"2025-04","od07":50,"od32":15,"jd":0},{"m":"2025-05","od07":64,"od32":12,"jd":1},{"m":"2025-06","od07":96,"od32":34,"jd":2},{"m":"2025-07","od07":126,"od32":47,"jd":5},{"m":"2025-08","od07":108,"od32":31,"jd":3},{"m":"2025-09","od07":92,"od32":27,"jd":4},{"m":"2025-10","od07":24,"od32":15,"jd":0},{"m":"2025-11","od07":53,"od32":34,"jd":0},{"m":"2025-12","od07":76,"od32":52,"jd":1},{"m":"2026-01","od07":66,"od32":14,"jd":1},{"m":"2026-02","od07":54,"od32":19,"jd":0},{"m":"2026-03","od07":104,"od32":33,"jd":6},{"m":"2026-04","od07":16,"od32":19,"jd":0},{"m":"2026-05","od07":93,"od32":49,"jd":2},{"m":"2026-06","od07":69,"od32":36,"jd":6},{"m":"2026-07","od07":141,"od32":95,"jd":2},{"m":"2026-08","od07":118,"od32":37,"jd":3},{"m":"2026-09","od07":101,"od32":35,"jd":1}],"rto":{"OD07":{"latest":915,"prior":828},"OD32":{"latest":438,"prior":256}},"commercial":[{"vehicleClass":"Tractor (Commercial)","Latest 12 months":10,"Last 24 months":31},{"vehicleClass":"Trailer (Commercial)","Latest 12 months":19,"Last 24 months":74}]},"blocks":[{"block":"Aska","rto":"OD32","farmers":13199,"inst":531,"dbt":{"2023-24":9,"2024-25":9,"2025-26":28},"dbt3":46,"w4_26":8,"jd3":0,"leader":"Swaraj","leader3":21,"brands3":{"Swaraj":21,"Mahindra":13,"Sonalika":11,"TAFE/Massey":1},"segA":20,"segB":67,"verify_share":0.031,"paddy_ha":7779,"nsa_ha":7365,"ib":7,"ib8":3,"sales":3,"sales_recent":2,"outlets":[{"name":"Sree Balaji Motors","brand":"Mahindra","status":"Listed","block":"Aska","lat":19.6217917,"lon":84.6603698},{"name":"Deutz-Fahr Tractor Showroom","brand":"Deutz-Fahr","status":"Listed","block":"Aska","lat":19.6246796,"lon":84.6853706},{"name":"Ashok Motors","brand":"Massey Ferguson","status":"Needs confirmation","block":"Aska","lat":19.6103529,"lon":84.6693719}],"rate":2.12,"per_kha":3.8,"reach":87,"t_demand":"bottom","t_reach":"middle","rag":"Amber","rag_growth":"Amber","rag_rate":"Amber","conf":"Medium"},{"block":"Beguniapada","rto":"OD07","farmers":14153,"inst":215,"dbt":{"2023-24":35,"2024-25":39,"2025-26":54},"dbt3":128,"w4_26":52,"jd3":2,"leader":"TAFE/Massey","leader3":40,"brands3":{"TAFE/Massey":40,"Mahindra":37,"Sonalika":24,"Swaraj":13,"Others":12,"John Deere":2},"segA":33,"segB":24,"verify_share":0.079,"paddy_ha":13350,"nsa_ha":12440,"ib":19,"ib8":9,"sales":2,"sales_recent":2,"outlets":[],"rate":3.82,"per_kha":4.34,"reach":57,"t_demand":"top","t_reach":"bottom","rag":"Amber","rag_growth":"Red","rag_rate":"Amber","conf":"Medium"},{"block":"Bellaguntha","rto":"OD32","farmers":16007,"inst":140,"dbt":{"2023-24":4,"2024-25":10,"2025-26":28},"dbt3":42,"w4_26":15,"jd3":0,"leader":"Swaraj","leader3":19,"brands3":{"Swaraj":19,"Mahindra":9,"Sonalika":8,"TAFE/Massey":6},"segA":26,"segB":51,"verify_share":0.06,"paddy_ha":8027,"nsa_ha":7537,"ib":7,"ib8":2,"sales":0,"sales_recent":0,"outlets":[],"rate":1.75,"per_kha":3.72,"reach":77,"t_demand":"bottom","t_reach":"middle","rag":"Amber","rag_growth":"Amber","rag_rate":"Amber","conf":"Low"},{"block":"Bhanjanagar","rto":"OD32","farmers":14222,"inst":229,"dbt":{"2023-24":9,"2024-25":20,"2025-26":50},"dbt3":79,"w4_26":27,"jd3":1,"leader":"Sonalika","leader3":23,"brands3":{"Sonalika":23,"Swaraj":22,"Mahindra":18,"TAFE/Massey":13,"Others":2,"John Deere":1},"segA":41,"segB":33,"verify_share":0.052,"paddy_ha":8025,"nsa_ha":6733,"ib":5,"ib8":4,"sales":4,"sales_recent":3,"outlets":[{"name":"Bhubaneswari Motors","brand":"Swaraj","status":"Listed","block":"Bhanjanagar","lat":19.9278834,"lon":84.5683715},{"name":"Saroj Tractors","brand":"Sonalika","status":"Listed","block":"Bhanjanagar","lat":19.932634,"lon":84.5693597},{"name":"Mahindra tractor showroom Bhanjanagar","brand":"Mahindra","status":"Needs confirmation","block":"Bhanjanagar","lat":19.9319452,"lon":84.569038}],"rate":3.52,"per_kha":7.43,"reach":74,"t_demand":"top","t_reach":"bottom","rag":"Amber","rag_growth":"Amber","rag_rate":"Amber","conf":"Medium"},{"block":"Buguda","rto":"OD32","farmers":13288,"inst":298,"dbt":{"2023-24":12,"2024-25":12,"2025-26":34},"dbt3":58,"w4_26":20,"jd3":1,"leader":"Mahindra","leader3":28,"brands3":{"Mahindra":28,"Sonalika":11,"TAFE/Massey":10,"Swaraj":8,"John Deere":1},"segA":10,"segB":96,"verify_share":0.067,"paddy_ha":7798,"nsa_ha":7134,"ib":12,"ib8":9,"sales":2,"sales_recent":2,"outlets":[],"rate":2.56,"per_kha":4.77,"reach":106,"t_demand":"middle","t_reach":"top","rag":"Amber","rag_growth":"Amber","rag_rate":"Amber","conf":"Medium"},{"block":"Chhatrapur","rto":"OD07","farmers":10879,"inst":338,"dbt":{"2023-24":12,"2024-25":9,"2025-26":29},"dbt3":50,"w4_26":24,"jd3":1,"leader":"Sonalika","leader3":14,"brands3":{"Sonalika":14,"Swaraj":11,"Mahindra":9,"TAFE/Massey":8,"Others":7,"John Deere":1},"segA":12,"segB":44,"verify_share":0.075,"paddy_ha":5985,"nsa_ha":5600,"ib":17,"ib8":13,"sales":5,"sales_recent":0,"outlets":[{"name":"Jay Laxmi Agro Agency","brand":"Powertrac","status":"Listed","block":"Chhatrapur","lat":19.3242325,"lon":84.8740079}],"rate":2.67,"per_kha":5.18,"reach":56,"t_demand":"bottom","t_reach":"bottom","rag":"Red","rag_growth":"Red","rag_rate":"Amber","conf":"Low"},{"block":"Chikiti","rto":"OD07","farmers":9570,"inst":63,"dbt":{"2023-24":8,"2024-25":17,"2025-26":42},"dbt3":67,"w4_26":30,"jd3":1,"leader":"Mahindra","leader3":23,"brands3":{"Mahindra":23,"Swaraj":18,"Sonalika":18,"Others":5,"TAFE/Massey":2,"John Deere":1},"segA":13,"segB":8,"verify_share":0.057,"paddy_ha":10854,"nsa_ha":10487,"ib":5,"ib8":3,"sales":5,"sales_recent":3,"outlets":[],"rate":4.39,"per_kha":4.0,"reach":21,"t_demand":"middle","t_reach":"bottom","rag":"Amber","rag_growth":"Amber","rag_rate":"Amber","conf":"Medium"},{"block":"Dharakote","rto":"OD32","farmers":10131,"inst":172,"dbt":{"2023-24":11,"2024-25":19,"2025-26":27},"dbt3":57,"w4_26":12,"jd3":0,"leader":"Swaraj","leader3":30,"brands3":{"Swaraj":30,"Mahindra":16,"Sonalika":11},"segA":18,"segB":147,"verify_share":0.018,"paddy_ha":4374,"nsa_ha":3691,"ib":5,"ib8":0,"sales":0,"sales_recent":0,"outlets":[{"name":"Vivekananda Enterprises","brand":"Swaraj","status":"Listed","block":"Dharakote","lat":19.5996261,"lon":84.6325974}],"rate":2.67,"per_kha":7.32,"reach":165,"t_demand":"bottom","t_reach":"top","rag":"Amber","rag_growth":"Amber","rag_rate":"Amber","conf":"Low"},{"block":"Digapahandi","rto":"OD07","farmers":14488,"inst":156,"dbt":{"2023-24":35,"2024-25":45,"2025-26":76},"dbt3":156,"w4_26":46,"jd3":1,"leader":"Swaraj","leader3":58,"brands3":{"Swaraj":58,"Sonalika":50,"Mahindra":41,"TAFE/Massey":3,"Others":3,"John Deere":1},"segA":41,"segB":133,"verify_share":0.046,"paddy_ha":14303,"nsa_ha":14714,"ib":24,"ib8":22,"sales":2,"sales_recent":2,"outlets":[],"rate":5.25,"per_kha":5.17,"reach":174,"t_demand":"top","t_reach":"top","rag":"Green","rag_growth":"Green","rag_rate":"Green","conf":"Medium"},{"block":"Ganjam","rto":"OD07","farmers":12092,"inst":478,"dbt":{"2023-24":25,"2024-25":23,"2025-26":29},"dbt3":77,"w4_26":24,"jd3":0,"leader":"Sonalika","leader3":28,"brands3":{"Sonalika":28,"Swaraj":24,"Mahindra":16,"TAFE/Massey":6,"Others":3},"segA":21,"segB":30,"verify_share":0.097,"paddy_ha":7248,"nsa_ha":5926,"ib":7,"ib8":5,"sales":3,"sales_recent":2,"outlets":[],"rate":2.4,"per_kha":4.89,"reach":51,"t_demand":"bottom","t_reach":"bottom","rag":"Red","rag_growth":"Red","rag_rate":"Red","conf":"Medium"},{"block":"Hinjilicut","rto":"OD07","farmers":12290,"inst":376,"dbt":{"2023-24":15,"2024-25":26,"2025-26":37},"dbt3":78,"w4_26":9,"jd3":0,"leader":"Swaraj","leader3":55,"brands3":{"Swaraj":55,"Sonalika":13,"Mahindra":7,"Others":2,"TAFE/Massey":1},"segA":25,"segB":29,"verify_share":0.109,"paddy_ha":9525,"nsa_ha":9515,"ib":16,"ib8":6,"sales":5,"sales_recent":4,"outlets":[],"rate":3.01,"per_kha":3.89,"reach":54,"t_demand":"middle","t_reach":"bottom","rag":"Amber","rag_growth":"Amber","rag_rate":"Amber","conf":"Medium"},{"block":"Jagannathprasad","rto":"OD32","farmers":18844,"inst":509,"dbt":{"2023-24":6,"2024-25":9,"2025-26":47},"dbt3":62,"w4_26":35,"jd3":1,"leader":"Mahindra","leader3":23,"brands3":{"Mahindra":23,"Swaraj":22,"TAFE/Massey":11,"Sonalika":4,"Others":1,"John Deere":1},"segA":24,"segB":81,"verify_share":0.078,"paddy_ha":10267,"nsa_ha":9351,"ib":10,"ib8":6,"sales":4,"sales_recent":4,"outlets":[],"rate":2.49,"per_kha":5.03,"reach":105,"t_demand":"top","t_reach":"middle","rag":"Amber","rag_growth":"Amber","rag_rate":"Amber","conf":"Medium"},{"block":"Kabisuryanagar","rto":"OD07","farmers":9243,"inst":286,"dbt":{"2023-24":4,"2024-25":11,"2025-26":26},"dbt3":41,"w4_26":22,"jd3":0,"leader":"Mahindra","leader3":27,"brands3":{"Mahindra":27,"Swaraj":7,"TAFE/Massey":5,"Sonalika":1,"Others":1},"segA":18,"segB":67,"verify_share":0.081,"paddy_ha":4804,"nsa_ha":4640,"ib":25,"ib8":14,"sales":1,"sales_recent":0,"outlets":[],"rate":2.81,"per_kha":5.6,"reach":85,"t_demand":"bottom","t_reach":"middle","rag":"Amber","rag_growth":"Amber","rag_rate":"Amber","conf":"Low"},{"block":"Khallikote","rto":"OD07","farmers":14796,"inst":40,"dbt":{"2023-24":27,"2024-25":26,"2025-26":79},"dbt3":132,"w4_26":76,"jd3":3,"leader":"Sonalika","leader3":56,"brands3":{"Sonalika":56,"Mahindra":35,"Swaraj":16,"TAFE/Massey":14,"Others":8,"John Deere":3},"segA":31,"segB":49,"verify_share":0.088,"paddy_ha":10017,"nsa_ha":8823,"ib":14,"ib8":4,"sales":4,"sales_recent":1,"outlets":[],"rate":5.34,"per_kha":8.95,"reach":80,"t_demand":"top","t_reach":"middle","rag":"Amber","rag_growth":"Amber","rag_rate":"Amber","conf":"Medium"},{"block":"Kukudakhandi","rto":"OD07","farmers":10007,"inst":261,"dbt":{"2023-24":26,"2024-25":18,"2025-26":29},"dbt3":73,"w4_26":21,"jd3":0,"leader":"Swaraj","leader3":34,"brands3":{"Swaraj":34,"Mahindra":22,"Sonalika":9,"Others":6,"TAFE/Massey":2},"segA":37,"segB":46,"verify_share":0.038,"paddy_ha":8773,"nsa_ha":8431,"ib":20,"ib8":18,"sales":0,"sales_recent":0,"outlets":[{"name":"Jagat Janani Automotives","brand":"Solis Yanmar","status":"Listed","block":"Kukudakhandi","lat":19.330841,"lon":84.807374}],"rate":2.9,"per_kha":3.44,"reach":83,"t_demand":"bottom","t_reach":"middle","rag":"Amber","rag_growth":"Amber","rag_rate":"Amber","conf":"Low"},{"block":"Patrapur","rto":"OD07","farmers":10618,"inst":62,"dbt":{"2023-24":11,"2024-25":26,"2025-26":44},"dbt3":81,"w4_26":34,"jd3":0,"leader":"Mahindra","leader3":37,"brands3":{"Mahindra":37,"Swaraj":35,"Sonalika":4,"Others":4,"TAFE/Massey":1},"segA":20,"segB":17,"verify_share":0.025,"paddy_ha":9309,"nsa_ha":8380,"ib":23,"ib8":14,"sales":0,"sales_recent":0,"outlets":[],"rate":4.14,"per_kha":5.25,"reach":37,"t_demand":"middle","t_reach":"bottom","rag":"Amber","rag_growth":"Amber","rag_rate":"Amber","conf":"Low"},{"block":"Polasara","rto":"OD07","farmers":13744,"inst":411,"dbt":{"2023-24":19,"2024-25":18,"2025-26":30},"dbt3":67,"w4_26":18,"jd3":0,"leader":"Sonalika","leader3":42,"brands3":{"Sonalika":42,"Mahindra":10,"TAFE/Massey":9,"Swaraj":6},"segA":18,"segB":148,"verify_share":0.123,"paddy_ha":8744,"nsa_ha":8287,"ib":5,"ib8":5,"sales":0,"sales_recent":0,"outlets":[],"rate":2.18,"per_kha":3.62,"reach":166,"t_demand":"middle","t_reach":"top","rag":"Amber","rag_growth":"Amber","rag_rate":"Amber","conf":"Low"},{"block":"Purushottampur","rto":"OD07","farmers":12339,"inst":386,"dbt":{"2023-24":19,"2024-25":20,"2025-26":49},"dbt3":88,"w4_26":37,"jd3":1,"leader":"Mahindra","leader3":42,"brands3":{"Mahindra":42,"Swaraj":27,"Sonalika":8,"TAFE/Massey":7,"Others":3,"John Deere":1},"segA":28,"segB":55,"verify_share":0.071,"paddy_ha":14137,"nsa_ha":13465,"ib":23,"ib8":14,"sales":3,"sales_recent":3,"outlets":[],"rate":3.97,"per_kha":3.64,"reach":83,"t_demand":"top","t_reach":"middle","rag":"Amber","rag_growth":"Amber","rag_rate":"Amber","conf":"Medium"},{"block":"Rangeilunda","rto":"OD07","farmers":10549,"inst":465,"dbt":{"2023-24":0,"2024-25":11,"2025-26":21},"dbt3":32,"w4_26":7,"jd3":3,"leader":"Mahindra","leader3":16,"brands3":{"Mahindra":16,"Sonalika":9,"Swaraj":3,"John Deere":3,"Others":1},"segA":13,"segB":14,"verify_share":0.148,"paddy_ha":7189,"nsa_ha":6678,"ib":44,"ib8":31,"sales":4,"sales_recent":2,"outlets":[{"name":"Balaji Motors","brand":"Mahindra","status":"Listed","block":"Rangeilunda","lat":19.2670615,"lon":84.7738198},{"name":"Padmalaya Tractors","brand":"Swaraj","status":"Listed","block":"Rangeilunda","lat":19.3262528,"lon":84.7669549},{"name":"Sree Achyut Automobiles","brand":"Sonalika","status":"Listed","block":"Rangeilunda","lat":19.2670231,"lon":84.7731524},{"name":"Utkal Motors","brand":"Eicher","status":"Listed","block":"Rangeilunda","lat":19.309608,"lon":84.847836},{"name":"Usha Kiran Agencies","brand":"New Holland","status":"Listed","block":"Rangeilunda","lat":19.319472,"lon":84.784444},{"name":"Anuradha Tractors","brand":"Kubota","status":"Needs confirmation","block":"Rangeilunda","lat":19.3193663,"lon":84.7849421},{"name":"Rashmi Agro","brand":"VST","status":"Needs confirmation","block":"Rangeilunda","lat":19.3206686,"lon":84.7717282},{"name":"Arya Automobiles","brand":"Massey Ferguson","status":"Needs confirmation","block":"Rangeilunda","lat":19.3187804,"lon":84.8624133},{"name":"Sree Keshab Motors","brand":"John Deere","status":"Other JD listing","block":"Rangeilunda","lat":19.3198745,"lon":84.8633568}],"rate":1.99,"per_kha":3.14,"reach":27,"t_demand":"bottom","t_reach":"bottom","rag":"Red","rag_growth":"Amber","rag_rate":"Red","conf":"Medium"},{"block":"Sanakhemundi","rto":"OD07","farmers":14001,"inst":365,"dbt":{"2023-24":24,"2024-25":29,"2025-26":57},"dbt3":110,"w4_26":15,"jd3":2,"leader":"Sonalika","leader3":41,"brands3":{"Sonalika":41,"Swaraj":35,"Mahindra":25,"Others":6,"John Deere":2,"TAFE/Massey":1},"segA":40,"segB":158,"verify_share":0.052,"paddy_ha":10417,"nsa_ha":10263,"ib":27,"ib8":18,"sales":2,"sales_recent":1,"outlets":[],"rate":4.07,"per_kha":5.55,"reach":198,"t_demand":"top","t_reach":"top","rag":"Green","rag_growth":"Green","rag_rate":"Green","conf":"Medium"},{"block":"Sheragada","rto":"OD32","farmers":13537,"inst":289,"dbt":{"2023-24":8,"2024-25":8,"2025-26":21},"dbt3":37,"w4_26":8,"jd3":0,"leader":"Swaraj","leader3":21,"brands3":{"Swaraj":21,"Mahindra":11,"TAFE/Massey":3,"Others":1,"Sonalika":1},"segA":25,"segB":92,"verify_share":0.071,"paddy_ha":9429,"nsa_ha":9350,"ib":2,"ib8":0,"sales":0,"sales_recent":0,"outlets":[{"name":"Arya Mototech Private Limited","brand":"Massey Ferguson","status":"Listed","block":"Sheragada","lat":19.53012,"lon":84.709931}],"rate":1.55,"per_kha":2.25,"reach":117,"t_demand":"bottom","t_reach":"top","rag":"Amber","rag_growth":"Amber","rag_rate":"Amber","conf":"Low"},{"block":"Surada","rto":"OD32","farmers":24621,"inst":211,"dbt":{"2023-24":14,"2024-25":8,"2025-26":42},"dbt3":64,"w4_26":21,"jd3":0,"leader":"Swaraj","leader3":23,"brands3":{"Swaraj":23,"Mahindra":22,"TAFE/Massey":11,"Sonalika":8},"segA":23,"segB":107,"verify_share":0.15,"paddy_ha":9400,"nsa_ha":7885,"ib":3,"ib8":0,"sales":7,"sales_recent":4,"outlets":[],"rate":1.71,"per_kha":5.33,"reach":130,"t_demand":"middle","t_reach":"top","rag":"Amber","rag_growth":"Amber","rag_rate":"Amber","conf":"Low"}],"totals":{"farmers":292618,"inst":6281,"segA":537,"segB":1496,"dbt3":1625,"jd_dbt3":17},"geo":{"w":720,"h":975,"paths":{"Ganjam":"M657.2,544.8 645.6,538.4 636.3,542.8 614.6,545.3 605.8,554.5 580.1,559.2 574.0,566.2 571.8,574.7 576.8,581.4 573.2,590.9 575.1,605.2 588.5,608.0 598.9,623.0 613.3,630.4 606.9,632.4 605.9,635.4 602.3,630.8 593.9,627.8 593.4,637.0 586.7,640.3 589.3,642.8 588.7,647.4 592.0,647.0 596.9,654.5 599.1,651.4 599.7,654.6 601.8,652.2 604.7,653.9 604.5,650.6 607.9,649.4 620.5,653.6 620.6,646.7 642.3,662.9 654.8,653.5 658.8,641.5 666.8,631.0 665.1,632.0 713.0,591.5 696.5,570.8 692.4,573.2 687.8,571.4 675.7,552.1 672.9,555.1 673.7,563.5 670.7,567.1 661.6,565.3 660.6,561.6 663.6,559.5 660.2,558.0 657.2,544.8Z","Khallikote":"M648.2,359.2 640.9,352.2 646.6,358.6 641.7,360.1 644.7,368.3 649.8,369.3 651.3,372.6 647.4,379.2 653.3,378.3 656.3,382.6 648.0,386.8 653.5,388.6 649.1,398.2 653.1,400.4 647.2,408.1 644.5,405.7 642.7,410.6 646.9,409.5 646.4,414.1 644.2,415.2 643.6,411.9 639.5,415.1 645.9,424.1 649.7,425.3 636.3,429.9 640.3,435.5 657.0,436.4 658.5,438.8 656.7,441.4 648.5,442.3 636.4,437.2 637.3,441.9 632.7,447.5 630.1,444.7 626.8,446.4 625.5,449.2 628.4,455.7 623.8,479.7 618.5,478.2 613.4,481.1 604.4,476.3 603.4,478.5 606.5,481.1 602.2,482.8 596.2,481.6 587.8,473.7 583.0,476.6 576.7,472.9 572.0,479.0 569.3,492.4 566.0,494.5 569.7,504.0 557.1,514.0 547.3,529.7 547.7,543.2 558.1,545.2 557.6,548.1 548.3,546.0 548.3,554.3 543.7,556.7 547.7,560.2 551.2,559.2 554.0,552.5 568.9,552.8 573.2,555.5 573.3,560.5 567.9,566.6 574.5,566.1 580.1,559.2 605.8,554.5 614.6,545.3 636.3,542.8 646.4,538.3 657.2,544.8 660.2,558.0 663.6,559.5 660.3,562.8 663.2,566.4 669.5,567.9 673.6,563.8 672.9,555.1 675.7,552.1 687.8,571.4 692.4,573.2 696.5,570.8 687.3,552.0 714.0,525.5 719.9,438.4 705.5,425.5 704.7,420.4 693.0,408.0 693.6,402.0 688.8,393.6 681.4,387.0 652.4,371.3 648.2,359.2Z","Purushottampur":"M536.1,495.8 526.0,495.5 524.5,500.6 512.9,496.8 505.5,511.0 494.9,507.1 493.1,509.9 481.9,502.9 477.9,504.9 465.5,520.1 467.1,543.0 462.5,535.9 442.0,528.2 439.8,531.8 423.7,529.6 415.7,536.9 423.9,541.9 424.9,547.6 429.5,548.5 432.9,560.3 442.5,562.3 444.1,573.1 456.2,571.0 466.1,579.0 475.0,573.6 479.1,574.7 480.2,586.9 478.2,592.5 482.9,595.0 487.8,592.0 491.5,577.6 498.5,578.4 504.0,585.5 509.7,585.3 505.4,590.0 505.5,593.9 509.7,595.0 501.8,607.9 499.6,607.5 496.5,616.8 506.0,622.6 504.5,625.7 510.4,627.1 514.4,632.2 528.3,628.6 531.8,623.7 538.2,628.2 554.1,632.4 555.6,628.3 552.2,626.8 548.6,614.1 551.9,608.9 548.8,599.4 553.1,598.0 554.7,592.1 551.3,573.2 554.4,568.4 557.5,568.6 561.0,572.3 564.9,585.7 573.2,590.9 576.9,581.8 572.0,576.6 574.0,566.2 567.8,566.2 573.2,560.7 572.9,555.3 567.6,552.6 554.0,552.5 551.2,559.2 547.7,560.2 543.8,557.3 548.3,554.3 548.3,546.0 557.6,548.1 558.1,545.2 547.7,543.2 546.2,534.9 549.8,523.8 556.6,516.9 551.6,515.2 554.1,510.0 536.1,495.8Z","Chhatrapur":"M588.5,608.0 574.8,604.4 574.9,593.2 565.4,586.4 561.0,572.3 554.9,568.0 551.0,574.0 553.5,577.6 552.3,587.8 554.7,592.1 548.5,602.5 551.9,608.5 548.6,614.1 552.2,626.8 555.6,628.3 554.3,632.2 538.2,628.2 531.5,623.7 528.3,628.6 506.1,633.6 506.9,636.1 497.4,637.4 495.7,641.2 488.4,644.3 497.0,649.8 497.4,655.7 504.6,657.0 505.9,660.1 505.6,671.8 508.2,677.8 500.3,688.1 503.1,696.6 514.4,702.7 514.6,709.6 524.4,706.0 526.9,708.9 533.6,707.0 537.4,709.8 534.6,720.5 528.7,722.2 532.6,740.1 538.0,739.4 581.2,701.9 642.3,662.9 620.6,646.7 620.5,653.6 607.9,649.4 604.5,650.6 604.7,653.9 601.8,652.2 599.7,654.6 599.1,651.4 596.9,654.5 592.0,647.0 588.7,647.4 589.3,642.8 586.7,640.3 593.4,637.0 593.9,627.8 602.3,630.8 605.9,635.4 606.9,632.4 613.3,630.4 598.9,623.0 588.5,608.0Z","Rangeilunda":"M503.3,656.8 499.0,659.5 498.9,665.1 494.1,671.2 479.2,670.0 474.0,679.2 468.8,679.4 469.3,681.5 461.2,685.5 466.5,694.4 464.4,701.1 460.1,698.2 455.9,699.6 456.3,696.4 450.0,693.1 440.4,692.7 436.9,681.7 431.6,692.2 423.6,694.4 429.3,704.5 434.1,706.9 436.3,704.7 442.0,711.6 440.3,725.9 438.0,730.4 434.2,729.0 433.2,733.5 439.3,738.9 435.8,745.9 431.5,742.8 432.2,737.4 429.7,740.6 426.1,736.1 423.0,736.6 424.9,739.6 417.7,747.3 419.4,751.3 415.1,751.1 410.9,756.4 414.6,759.5 407.0,763.3 418.7,767.8 419.5,779.9 415.3,786.9 402.2,788.5 400.0,797.8 401.5,800.3 411.3,800.1 416.0,803.2 428.1,802.5 426.8,808.7 429.9,809.5 429.8,817.0 432.1,817.8 432.3,822.7 437.4,825.6 443.5,823.1 448.6,815.5 447.5,808.4 453.3,807.8 452.7,804.2 462.0,808.4 465.5,802.6 474.7,804.5 502.9,772.5 538.0,739.4 532.1,739.5 528.6,722.9 534.6,720.5 537.4,709.8 533.6,707.0 526.9,708.9 524.4,706.0 514.6,709.6 514.4,702.7 505.3,699.1 501.6,693.5 500.3,688.1 508.2,677.8 505.6,671.8 506.0,660.5 503.3,656.8Z","Kukudakhandi":"M414.9,629.3 403.0,616.4 386.7,625.4 385.7,629.7 378.7,626.8 376.2,631.8 372.0,627.8 363.8,633.3 364.0,641.1 375.5,645.0 371.3,648.0 371.3,652.6 367.4,653.3 362.7,659.2 362.4,665.8 370.8,673.1 374.1,670.8 381.2,683.3 378.0,690.7 373.0,694.3 375.7,696.7 372.6,701.3 364.5,710.6 358.5,711.3 357.3,720.0 346.9,733.1 351.4,743.8 336.4,749.2 341.1,763.5 357.6,771.0 359.5,775.6 366.7,777.1 379.1,770.9 380.7,773.1 389.4,766.5 392.8,767.8 392.8,770.6 401.1,769.3 407.4,762.8 413.4,761.3 414.6,757.4 411.0,756.2 415.1,751.1 419.4,751.3 417.7,747.3 424.9,739.6 423.6,736.2 429.7,740.6 432.2,737.4 431.8,743.6 436.4,745.7 439.4,738.2 433.3,735.5 433.3,732.3 434.2,729.0 438.0,730.4 440.3,725.9 442.3,712.5 436.3,704.7 434.1,706.9 429.3,704.5 423.8,694.0 431.6,692.2 436.9,681.7 440.4,692.7 450.0,693.1 456.3,696.4 455.9,699.6 460.1,698.2 464.4,701.1 466.5,694.4 461.2,685.5 469.3,681.5 468.8,679.4 474.0,679.2 479.2,670.0 494.1,671.2 498.9,665.1 499.0,659.5 503.2,656.8 497.4,655.7 497.0,649.8 488.4,644.3 495.7,641.2 497.4,637.4 506.9,636.1 506.0,633.6 488.9,629.2 477.8,632.4 473.6,640.1 465.4,637.7 458.8,651.0 453.8,656.0 448.4,655.9 444.2,654.6 445.2,645.2 440.6,639.5 424.7,635.6 416.7,640.4 416.6,635.9 413.2,633.7 414.9,629.3Z","Sheragada":"M306.1,495.0 300.3,486.4 294.4,494.1 291.0,494.0 290.4,496.6 296.4,503.4 300.0,502.4 304.5,506.3 302.8,511.9 296.7,513.5 294.2,517.3 299.5,525.0 298.2,530.8 288.5,528.5 287.0,532.0 278.1,533.0 278.3,536.2 289.7,538.0 292.0,544.3 288.2,546.4 278.9,543.0 276.0,547.3 277.9,555.7 286.6,552.4 307.4,555.8 305.9,559.5 308.7,561.3 304.7,566.8 307.4,569.4 317.5,569.8 319.5,565.4 324.9,564.6 328.8,570.1 332.3,590.2 353.8,591.7 358.6,583.9 359.6,586.2 368.8,583.0 366.9,587.6 373.8,589.1 369.2,594.1 379.1,597.3 374.2,600.9 371.7,608.5 363.7,614.3 372.4,614.0 378.6,619.7 384.0,619.8 382.3,627.2 385.7,629.7 390.2,621.0 389.8,611.2 383.8,610.7 383.7,608.0 389.3,600.2 400.9,601.0 406.9,596.3 407.9,591.7 403.9,595.5 396.5,595.5 397.2,590.2 407.4,579.9 400.3,576.3 399.7,573.1 394.0,574.4 387.3,565.9 387.5,561.2 396.6,556.5 401.2,559.6 399.7,563.6 410.8,558.0 424.1,561.1 431.5,558.4 429.5,548.5 417.4,543.5 415.6,535.1 406.5,524.6 399.2,529.0 395.7,523.0 392.3,526.9 380.0,521.9 369.4,527.3 369.8,530.9 358.5,529.5 357.5,535.6 353.4,537.1 356.2,530.6 347.3,526.7 354.4,515.4 352.0,514.0 353.2,508.6 346.7,508.6 333.0,520.1 331.6,514.9 328.1,515.8 322.3,511.0 310.4,494.7 306.1,495.0Z","Hinjilicut":"M399.9,561.9 401.2,559.6 395.2,556.7 387.5,561.2 387.3,565.9 394.0,574.4 399.7,573.1 400.3,576.3 407.4,579.9 397.2,590.2 396.5,595.5 403.9,595.5 407.9,591.7 406.9,596.3 400.9,601.0 389.3,600.2 383.7,608.0 383.8,610.7 389.8,610.8 389.4,623.9 404.4,616.6 410.2,626.9 414.9,629.3 413.2,633.7 416.6,635.9 416.5,640.2 424.7,635.6 440.6,639.5 445.2,645.2 444.2,654.6 448.4,655.9 453.8,656.0 458.8,651.0 465.4,637.7 473.6,640.1 477.8,632.4 488.9,629.2 499.3,633.7 514.4,632.2 510.4,627.1 504.5,625.7 506.0,622.6 496.5,616.8 499.6,607.5 501.8,607.9 509.7,595.0 505.5,593.9 506.6,586.4 509.2,584.9 504.0,585.5 498.5,578.4 491.5,577.6 487.8,592.0 482.9,595.0 478.2,592.5 480.2,586.9 478.5,574.3 475.0,573.6 466.1,579.0 456.2,571.0 444.7,573.4 442.5,562.3 431.5,558.4 419.4,561.6 410.8,558.0 403.1,563.0 399.9,561.9Z","Kabisuryanagar":"M423.9,541.9 417.4,539.5 417.4,543.5 424.6,547.9 423.9,541.9ZM431.8,443.3 417.6,435.6 414.5,440.5 400.1,440.9 399.8,447.6 396.3,446.8 392.6,451.6 393.1,463.2 405.8,469.9 401.4,486.6 404.2,488.3 401.5,497.8 407.8,517.1 404.8,522.2 415.7,536.9 423.7,529.6 439.8,531.8 442.0,528.2 462.5,535.9 467.1,543.0 465.5,520.1 476.1,506.3 481.9,502.9 493.1,509.9 494.9,507.1 505.5,511.0 512.9,496.8 517.6,498.1 518.1,494.5 523.7,491.9 526.0,485.4 523.6,481.5 518.8,475.7 516.4,477.8 510.0,473.3 501.2,462.0 496.1,462.5 494.8,467.7 490.8,469.0 492.4,475.9 484.4,476.2 478.5,473.5 475.8,467.5 469.7,469.1 467.5,466.9 466.4,460.3 470.2,457.2 464.1,456.9 458.4,462.2 447.9,463.7 446.4,459.6 442.3,457.7 438.4,459.4 432.1,452.8 419.1,451.9 422.2,445.4 428.1,442.2 431.8,443.3Z","Aska":"M366.7,377.2 351.2,362.2 349.4,369.8 344.1,368.0 337.9,377.9 342.0,379.6 339.2,387.9 342.1,394.2 338.9,398.0 344.3,402.1 345.1,412.8 348.0,415.7 341.5,422.1 330.8,415.1 330.5,419.4 326.9,422.6 327.6,427.4 337.4,437.5 334.6,441.3 335.8,443.8 330.2,444.5 332.4,442.1 322.3,434.7 322.8,441.0 315.6,439.2 322.7,457.6 325.7,455.7 328.4,457.4 324.6,463.4 330.0,467.4 330.3,472.7 333.7,474.5 339.5,486.7 336.4,489.3 338.2,493.0 342.9,488.8 362.7,488.4 358.9,494.7 363.6,499.1 362.0,503.0 366.4,504.7 365.2,510.7 354.9,508.3 352.1,513.4 354.2,516.0 347.3,526.7 356.2,530.6 353.8,537.1 358.1,534.8 358.5,529.5 369.8,530.9 369.4,527.3 380.0,521.9 392.3,526.9 395.7,523.0 399.2,529.0 405.6,527.0 404.8,522.2 407.8,517.1 401.5,497.8 404.2,488.3 401.4,486.6 405.8,469.9 393.1,463.2 392.6,451.6 396.3,446.8 399.8,447.6 402.2,437.8 411.9,434.6 407.3,420.0 397.7,422.6 395.1,415.7 390.9,414.7 391.7,407.6 376.0,401.2 377.6,390.7 381.1,386.1 379.3,382.7 376.6,385.2 369.7,384.7 366.7,377.2Z","Bellaguntha":"M339.5,254.3 337.9,247.9 333.7,246.2 331.8,251.1 333.9,253.1 331.1,256.4 324.0,251.5 322.4,257.1 316.4,261.5 316.4,276.0 310.5,278.1 309.9,292.2 306.9,291.7 307.4,287.2 286.3,286.5 284.2,291.5 286.4,294.4 282.0,300.0 277.8,317.0 272.0,320.0 274.3,329.5 266.2,333.5 267.8,335.9 269.8,333.2 275.9,332.9 275.8,337.8 298.4,340.0 300.1,347.3 295.2,357.2 298.4,370.0 295.4,371.3 294.4,368.8 287.2,367.4 285.6,376.3 305.1,387.5 313.7,383.9 317.0,387.2 317.3,379.7 321.8,378.9 317.2,374.1 318.6,372.3 337.9,377.9 344.1,368.0 348.9,370.3 353.2,361.6 347.4,351.3 348.2,347.8 355.7,345.0 357.4,349.8 353.9,354.8 358.7,353.0 363.8,356.0 370.7,349.9 374.5,355.0 378.9,347.7 385.4,348.6 386.1,343.8 382.7,338.9 387.0,324.7 392.8,320.4 395.2,314.4 396.1,303.5 394.0,299.0 389.4,296.1 387.9,307.3 370.6,297.5 368.5,293.6 370.3,288.9 364.5,287.2 358.5,274.7 362.1,267.3 354.2,264.9 355.8,259.7 350.5,255.0 346.2,259.2 344.1,254.4 339.5,254.3Z","Buguda":"M503.9,234.4 503.6,227.2 493.8,229.5 493.0,239.1 488.6,239.8 485.1,247.3 479.3,246.3 477.5,255.7 470.1,250.9 467.0,254.7 469.0,257.4 467.5,260.8 458.0,262.6 455.0,269.1 445.7,268.3 440.7,274.5 434.6,274.1 432.5,278.1 427.8,277.8 422.7,293.3 416.3,291.0 413.2,293.5 403.5,291.9 394.2,299.6 395.1,314.6 392.8,320.4 387.0,324.7 382.7,338.9 386.1,343.8 385.4,348.6 378.9,347.7 374.5,355.0 370.7,349.9 363.8,356.0 358.7,353.0 353.9,354.8 357.5,349.6 355.4,344.9 347.4,348.7 352.2,362.3 366.7,377.2 369.7,384.7 379.8,383.3 381.1,386.1 375.7,400.7 391.7,407.6 390.9,414.7 395.1,415.7 397.7,422.6 407.9,419.3 409.8,416.3 408.1,410.2 416.9,392.7 425.7,385.3 428.5,375.5 433.8,372.7 441.7,355.5 449.4,349.8 463.8,359.4 470.0,373.3 479.4,369.9 492.5,372.5 501.1,368.1 518.1,350.6 536.3,337.1 544.0,321.6 573.9,310.1 561.1,301.8 562.1,299.9 550.4,294.9 553.8,278.8 545.6,270.8 541.4,272.8 531.6,271.1 531.2,265.6 537.3,257.8 540.7,247.4 537.7,239.4 528.5,240.8 525.2,244.7 518.3,237.1 511.5,234.8 509.8,230.5 506.2,237.5 506.1,234.2 503.9,234.4Z","Polasara":"M585.1,335.8 573.9,310.1 544.0,321.6 536.3,337.1 518.1,350.6 501.1,368.1 491.9,372.6 479.4,369.9 470.0,373.3 463.8,359.4 449.4,349.8 441.7,355.5 433.8,372.7 428.5,375.5 425.7,385.3 416.9,392.7 407.8,411.7 409.8,416.3 406.8,421.4 411.6,428.5 411.9,434.6 402.9,437.3 400.1,440.9 414.5,440.5 418.6,435.6 431.8,443.3 428.1,442.2 422.2,445.4 419.1,451.9 432.1,452.8 438.4,459.4 442.3,457.7 446.4,459.6 447.9,463.7 458.4,462.2 464.1,456.9 470.2,457.2 466.3,460.9 469.4,469.1 475.5,467.4 478.8,473.8 491.8,476.3 490.8,469.0 494.8,467.7 496.1,462.5 504.5,461.2 504.1,458.7 508.4,456.7 508.9,450.9 513.4,450.8 511.9,446.0 523.8,443.9 527.3,426.0 522.2,423.9 520.6,414.7 523.5,414.0 525.5,420.6 530.8,410.7 543.3,410.7 551.0,397.6 554.2,396.9 566.7,402.1 565.3,408.8 558.3,415.8 555.7,422.8 567.1,437.0 569.6,434.8 568.7,430.9 575.5,425.1 570.1,422.2 572.3,414.9 574.7,415.6 577.6,408.1 580.9,406.8 583.9,409.4 594.4,403.3 618.5,357.6 617.5,350.9 620.4,344.7 599.1,347.0 594.6,339.0 585.1,335.8Z","Beguniapada":"M635.0,349.8 620.4,344.7 617.5,350.9 617.2,362.5 606.2,378.4 600.0,395.3 592.2,405.1 583.9,409.4 580.9,406.8 577.6,408.1 570.0,421.2 575.5,425.1 568.7,430.9 569.6,434.8 567.1,437.0 555.7,423.3 558.3,415.8 565.3,408.8 566.7,402.1 564.2,399.6 551.0,397.6 545.3,409.0 530.8,410.7 525.5,420.6 523.5,414.0 520.6,414.7 522.2,423.9 527.3,426.0 523.8,443.9 512.1,445.9 513.1,451.3 509.2,450.7 508.4,456.7 501.2,462.0 510.0,473.3 516.4,477.8 518.8,475.7 526.0,485.4 517.6,498.1 524.5,500.6 526.0,495.5 536.1,495.8 554.1,510.0 551.6,515.2 555.9,516.7 569.7,504.0 566.0,494.5 569.3,492.4 572.0,479.0 576.7,472.9 583.0,476.6 587.8,473.7 596.2,481.6 602.2,482.8 606.5,481.1 603.4,478.5 604.4,476.3 613.4,481.1 618.5,478.2 623.4,479.9 628.4,455.7 625.5,449.2 626.8,446.4 630.1,444.7 632.7,447.5 637.3,441.9 636.4,437.2 648.1,442.3 657.1,441.1 657.8,436.6 643.8,436.6 639.0,434.9 636.3,430.2 649.6,425.6 639.5,415.1 644.1,411.8 643.9,415.0 646.1,414.6 646.9,409.5 642.7,410.6 644.5,405.7 646.9,408.3 652.6,402.0 652.8,399.5 649.1,398.2 653.5,388.6 648.0,386.8 656.4,382.1 653.3,378.3 647.4,379.2 651.1,371.8 644.7,368.3 641.6,360.6 646.5,358.3 635.0,349.8Z","Jagannathprasad":"M414.0,27.0 408.8,16.3 392.7,1.8 386.7,0.0 370.6,5.2 365.7,27.0 356.1,39.6 353.7,57.6 346.7,61.3 344.3,66.1 335.1,67.3 319.7,76.2 310.9,68.8 312.5,79.3 309.3,80.8 314.5,82.1 316.0,86.5 322.6,86.2 328.0,91.8 337.1,88.0 344.2,92.7 344.8,96.6 338.9,101.4 340.2,103.8 332.5,99.6 327.3,104.7 326.3,118.4 335.7,125.2 332.6,129.0 338.5,129.6 340.1,133.1 331.2,135.4 330.8,142.0 337.1,143.0 335.5,146.2 348.8,156.8 370.0,158.7 370.5,161.7 374.4,159.2 375.4,161.4 366.8,176.7 370.2,178.2 369.4,180.5 359.5,189.0 365.3,194.0 352.9,216.0 351.3,230.0 344.9,237.0 352.2,233.8 356.9,235.1 351.6,239.7 355.3,246.7 350.5,255.0 355.8,259.7 354.2,264.9 362.3,267.7 358.5,274.7 364.5,287.2 370.3,288.9 368.5,293.2 370.4,297.3 387.9,307.3 389.4,296.1 394.2,299.6 403.5,291.9 413.2,293.5 416.3,291.0 422.4,293.4 425.9,288.7 427.8,277.8 432.5,278.1 434.6,274.1 440.7,274.5 445.7,268.3 455.0,269.1 458.0,262.6 467.5,260.8 469.0,257.4 467.0,254.7 470.1,250.9 477.5,255.7 479.3,246.3 485.1,247.3 488.6,239.8 493.0,239.1 493.8,229.5 503.6,227.2 506.2,237.5 509.8,230.5 511.5,234.8 521.0,239.3 522.9,244.3 537.7,239.4 526.7,209.5 515.5,204.1 500.8,203.8 497.0,182.2 481.9,165.1 466.1,155.8 457.0,138.5 462.4,129.4 462.2,121.7 473.2,117.5 475.9,88.6 474.1,73.9 479.7,46.9 473.7,42.0 460.7,40.8 446.9,35.7 439.9,27.2 434.1,25.1 428.8,28.1 414.0,27.0Z","Surada":"M199.7,494.0 195.2,493.0 194.9,495.6 196.8,496.8 199.7,494.0ZM174.8,497.5 175.0,489.0 170.3,499.4 172.5,507.9 172.4,498.4 175.4,499.9 176.0,506.1 180.5,500.7 174.8,497.5ZM131.2,290.3 118.8,272.0 98.1,291.9 37.5,305.6 47.9,322.9 40.0,332.0 29.3,333.3 27.7,342.9 23.8,345.8 29.5,354.7 19.6,360.1 0.0,364.1 19.9,394.2 15.4,403.4 24.4,396.8 34.0,394.7 48.5,397.1 39.9,418.2 48.5,427.7 46.7,431.8 54.5,434.6 59.4,440.7 62.1,438.9 65.3,446.0 74.1,447.6 79.6,462.6 72.7,466.5 71.1,472.0 64.7,476.3 72.3,488.4 69.8,495.5 72.0,508.1 82.0,518.1 78.5,522.8 79.5,525.9 85.5,528.2 87.4,509.9 92.1,504.2 91.8,527.2 96.8,531.5 113.6,519.5 129.1,512.9 129.2,502.9 132.6,497.4 131.3,489.7 136.3,493.7 140.5,488.2 136.6,485.1 141.5,471.8 139.7,463.0 149.4,461.9 152.6,449.2 157.2,448.9 159.4,454.4 168.5,452.9 166.5,456.9 169.5,462.2 164.5,469.0 169.5,475.1 177.0,472.0 184.0,475.4 185.2,467.6 189.7,467.1 194.6,472.1 200.4,472.5 202.4,469.0 206.4,470.3 203.5,474.0 208.1,476.6 209.3,469.0 222.3,464.1 226.2,464.5 232.8,471.8 249.4,469.6 244.9,457.5 247.4,446.7 256.6,442.9 260.1,438.1 264.2,428.4 264.0,421.1 267.8,420.1 271.4,425.2 272.7,422.5 273.3,417.3 269.4,412.0 271.0,398.8 268.7,397.6 271.2,384.1 288.2,387.9 304.6,387.4 285.6,376.3 287.2,367.4 294.4,368.8 295.4,371.3 298.4,370.0 295.2,357.2 300.1,347.3 298.4,340.0 275.8,337.8 275.9,332.9 266.8,335.7 267.4,332.2 274.3,329.5 272.3,322.9 242.0,309.1 235.0,291.7 226.0,292.0 223.7,297.1 226.4,308.0 214.4,317.0 218.1,324.4 213.9,327.6 206.2,321.2 200.3,323.8 167.8,317.2 155.1,306.5 155.6,303.7 144.8,304.3 141.3,298.1 132.2,297.1 131.2,290.3Z","Bhanjanagar":"M223.3,71.9 224.8,67.5 216.0,55.2 208.1,58.7 209.3,63.1 205.9,74.1 210.8,86.3 209.0,91.9 212.8,98.2 205.3,102.5 203.2,116.3 196.1,120.6 196.4,131.4 192.3,141.4 187.3,143.6 187.6,153.5 194.9,158.7 196.7,168.5 194.2,171.8 179.7,174.7 159.3,185.6 155.1,180.3 142.2,197.8 136.5,198.6 131.1,211.5 135.5,218.3 139.9,219.9 154.1,211.8 168.0,229.3 177.3,235.7 187.7,231.7 188.9,234.3 195.7,233.0 197.4,236.4 206.9,233.0 217.6,238.1 227.7,238.1 231.5,247.2 227.6,251.2 226.6,266.7 222.7,272.9 226.0,292.0 235.3,292.0 242.3,309.4 272.4,322.9 273.4,317.4 277.8,317.0 282.0,300.0 285.3,297.6 286.3,286.5 307.4,287.2 306.9,291.7 309.9,292.2 310.5,278.1 316.4,276.0 316.4,261.5 322.4,257.1 324.0,251.5 331.1,256.4 333.9,253.1 331.8,251.1 333.7,246.2 337.9,247.9 339.4,254.2 344.4,254.7 346.0,259.1 350.1,255.8 355.3,246.7 351.8,239.1 357.0,235.4 352.2,233.8 346.2,238.4 344.9,236.2 351.3,230.0 352.9,216.0 365.3,194.0 359.5,189.0 369.4,180.5 370.2,178.2 366.8,176.7 375.4,161.4 374.4,159.2 370.5,161.7 370.0,158.7 348.8,156.8 335.5,146.2 337.1,143.0 334.0,144.1 329.6,139.7 332.3,134.5 340.1,133.1 338.5,129.6 332.6,129.0 335.7,125.2 326.3,118.4 327.3,104.7 332.5,99.6 340.2,103.8 338.9,101.4 344.9,96.3 340.8,88.7 328.0,91.8 322.6,86.2 316.0,86.5 314.5,82.1 309.3,80.8 292.5,89.8 296.6,98.5 294.1,103.4 270.3,99.5 268.6,93.5 259.6,97.7 258.9,105.1 250.5,101.3 243.6,102.0 220.8,83.2 220.8,72.1 223.3,71.9Z","Dharakote":"M323.4,373.0 317.1,373.9 321.8,378.9 317.3,379.7 316.7,387.3 313.7,383.9 303.2,388.5 271.3,383.9 268.7,397.6 271.0,398.8 269.4,412.0 273.3,417.3 272.7,422.5 271.4,425.2 267.8,420.1 264.0,421.1 264.2,428.4 260.1,438.1 256.6,442.9 247.4,446.7 244.9,457.5 249.4,469.6 232.8,471.8 226.2,464.5 222.3,464.1 209.3,469.0 208.1,476.6 203.5,474.0 206.4,470.3 202.4,469.0 200.4,472.5 194.6,472.1 189.7,467.1 185.2,467.6 184.0,475.4 177.0,472.0 169.5,475.1 164.5,469.0 169.5,462.2 166.5,456.9 168.5,452.9 159.4,454.4 156.8,448.7 151.8,450.1 148.8,462.4 140.0,462.5 141.5,471.8 136.6,484.8 140.5,488.2 136.3,493.7 138.4,498.3 185.1,512.8 185.9,527.2 182.0,532.7 175.9,531.7 172.9,534.2 175.6,545.7 187.2,545.8 188.6,553.2 194.4,557.4 204.6,554.0 210.4,557.2 209.8,560.2 214.5,563.7 215.9,574.7 219.6,572.6 233.3,576.3 240.7,567.6 253.8,580.1 264.3,572.4 266.1,558.9 278.0,555.7 276.0,547.3 278.9,543.0 288.2,546.4 291.9,544.7 289.7,538.0 278.3,536.2 277.9,533.5 287.0,532.0 288.5,528.5 298.2,530.8 299.5,525.0 294.2,517.3 296.7,513.5 302.8,511.9 304.5,505.9 300.0,502.4 296.4,503.4 290.4,496.6 300.3,486.4 306.1,495.0 310.4,494.7 322.3,511.0 328.1,515.8 331.6,514.9 332.5,520.0 346.7,508.6 362.5,508.5 365.2,510.7 366.4,504.7 362.0,503.0 363.6,499.1 358.9,494.7 362.7,488.4 342.9,488.8 338.2,493.0 336.4,489.3 339.5,486.7 333.7,474.5 330.3,472.7 330.0,467.4 324.6,463.4 328.4,457.4 325.7,455.7 322.7,457.6 316.4,442.9 315.9,438.5 322.8,441.0 322.3,434.7 332.4,442.1 329.9,444.3 333.4,445.9 337.4,437.5 327.6,427.4 326.9,422.6 330.5,419.4 330.8,415.1 341.5,422.1 348.0,415.7 345.1,412.8 344.3,402.1 338.9,397.6 342.1,394.2 339.2,388.2 341.8,379.2 323.4,373.0Z","Sanakhemundi":"M245.0,647.7 244.6,640.7 240.1,639.3 241.2,647.8 245.0,647.7ZM230.0,648.2 235.3,648.0 235.3,638.5 228.4,635.1 230.0,648.2ZM187.2,545.8 175.6,545.7 175.3,556.9 166.5,576.5 174.0,588.5 179.8,587.2 181.0,589.2 181.3,602.7 187.2,598.7 194.1,605.7 206.2,605.8 205.4,610.2 187.8,611.1 184.8,617.4 179.5,620.8 184.2,627.2 180.6,633.3 185.7,635.9 186.9,629.2 189.4,628.1 189.3,635.1 194.8,635.6 194.2,637.9 200.9,641.8 202.6,651.8 223.9,638.5 226.3,633.9 224.1,630.6 218.4,629.6 220.8,626.2 228.7,633.6 232.7,632.7 232.7,628.8 244.9,632.7 247.1,637.1 254.4,635.3 264.0,641.7 266.4,639.7 267.5,643.4 264.9,646.4 254.6,646.5 253.0,660.7 258.4,656.6 265.8,658.7 270.3,652.5 286.9,650.5 293.9,640.7 301.8,638.4 310.3,640.1 317.5,647.6 322.7,642.6 329.4,643.7 332.8,640.1 333.6,648.7 341.8,651.6 363.1,643.0 364.0,632.7 372.0,627.8 376.2,631.8 378.7,626.8 382.8,628.3 384.0,619.8 378.6,619.7 372.4,614.0 363.7,614.3 371.7,608.5 374.2,600.9 379.1,597.3 369.2,594.1 373.8,589.1 366.9,587.6 368.8,583.0 359.6,586.2 358.6,583.9 353.8,591.7 332.3,590.2 327.5,567.6 323.9,564.4 319.5,565.4 317.5,569.8 307.4,569.4 304.7,566.8 308.7,561.3 305.9,559.5 307.4,555.8 283.7,552.4 273.0,558.3 266.6,558.5 264.3,572.4 253.8,580.1 240.7,567.6 233.3,576.3 219.6,572.6 215.9,574.7 214.5,563.7 209.8,560.2 210.4,557.2 204.6,554.0 194.4,557.4 188.6,553.2 187.2,545.8Z","Digapahandi":"M185.2,612.6 180.1,613.8 176.4,620.8 172.2,617.5 169.9,622.3 164.5,624.2 166.3,633.6 177.7,640.4 170.5,652.6 179.8,660.8 211.1,667.0 201.1,673.7 194.9,688.5 197.7,703.3 196.1,706.5 203.1,713.3 197.7,728.0 201.2,740.8 190.6,756.7 190.1,767.9 181.1,778.9 183.2,784.8 180.8,785.9 181.5,795.2 188.4,805.8 209.2,795.7 220.1,800.1 226.8,799.7 240.7,789.8 246.6,789.9 259.5,781.7 255.4,772.0 243.1,779.9 241.5,768.3 249.8,761.5 245.6,758.6 241.9,761.8 233.7,759.7 235.2,755.9 244.3,756.2 251.8,747.0 272.7,752.9 271.8,760.4 265.8,761.9 267.3,768.5 264.0,768.6 263.6,771.3 271.6,772.6 273.6,779.6 283.0,780.8 292.0,772.7 286.5,758.2 302.9,750.3 306.7,744.6 320.5,739.0 336.4,749.2 351.4,743.8 346.9,733.1 357.3,720.0 358.5,711.3 364.5,710.6 372.6,701.3 375.7,696.7 373.0,694.3 378.0,690.7 381.2,683.3 374.1,670.8 370.8,673.1 362.1,664.8 362.7,659.2 367.4,653.3 371.3,652.6 374.8,643.3 369.7,644.8 364.2,641.2 341.4,651.6 333.6,648.7 332.8,640.1 329.4,643.7 322.7,642.6 317.5,647.6 310.3,640.1 301.8,638.4 293.9,640.7 286.9,650.5 270.3,652.5 265.8,658.7 258.4,656.6 252.9,660.6 254.6,646.5 264.9,646.4 267.5,643.4 266.4,639.7 264.0,641.7 254.4,635.3 247.1,637.1 244.9,632.7 232.7,628.8 232.7,632.7 228.7,633.6 220.8,626.2 218.4,629.6 224.1,630.6 226.3,633.9 223.9,638.5 202.6,651.8 200.9,641.8 194.2,637.9 194.8,635.6 189.3,635.1 189.4,628.1 186.9,629.2 185.7,635.9 180.6,633.3 184.2,627.2 179.5,620.0 184.8,617.4 185.2,612.6Z","Patrapur":"M300.2,783.5 298.3,776.2 290.7,772.6 281.1,781.9 254.5,782.9 251.6,787.5 242.0,789.2 226.8,799.7 220.1,800.1 209.2,795.7 196.5,800.1 188.9,806.0 181.8,796.1 180.8,785.9 173.8,790.0 171.2,787.9 157.7,791.9 157.7,799.0 162.8,800.4 160.2,813.9 166.2,816.6 168.6,824.0 176.4,828.3 169.3,829.2 166.5,838.7 160.0,841.3 147.4,832.2 142.9,836.1 144.7,848.7 140.0,855.6 144.1,865.8 138.5,870.3 136.2,878.4 138.1,881.8 145.2,877.1 148.8,863.9 156.5,862.3 164.5,854.7 161.3,863.7 157.2,867.1 154.7,865.9 148.7,873.4 155.5,874.7 150.7,881.7 159.6,892.4 154.4,908.6 157.2,914.2 152.2,924.1 164.5,923.0 156.0,937.1 151.2,953.9 176.8,962.3 176.7,954.3 182.9,950.5 189.1,950.8 191.3,956.2 187.1,956.6 186.3,961.0 180.0,964.8 185.2,971.9 194.0,975.3 206.0,961.3 205.2,953.8 213.8,953.6 220.0,947.1 214.1,941.7 213.3,936.7 206.2,934.7 206.4,926.7 199.2,921.9 198.7,915.5 201.6,916.9 200.9,920.9 205.6,921.2 212.5,928.5 217.7,928.6 225.9,932.8 225.8,935.6 235.0,936.2 236.3,938.5 240.3,930.4 241.0,918.6 249.6,909.0 256.2,907.7 263.9,896.2 271.1,897.7 280.6,891.5 291.5,890.2 302.9,878.0 301.1,880.8 305.0,882.3 309.6,877.5 309.8,895.5 306.1,901.7 309.7,900.6 309.6,909.0 317.4,914.9 322.0,912.8 330.4,890.4 335.5,890.3 333.6,883.0 341.1,883.8 343.1,887.8 346.8,887.4 350.4,882.6 358.0,882.2 362.2,886.1 363.3,877.5 367.8,874.7 361.5,863.5 344.2,867.9 337.8,865.8 338.7,859.1 334.6,855.7 333.6,858.6 327.9,858.0 322.6,838.1 333.0,837.7 333.7,832.2 329.5,827.0 322.5,830.1 313.7,829.2 308.2,822.9 309.8,820.3 305.8,810.4 306.5,797.1 315.6,797.7 316.2,794.5 300.2,783.5Z","Chikiti":"M272.7,752.9 250.2,747.9 244.0,756.4 234.1,757.3 234.8,760.8 242.3,761.7 245.6,758.6 249.8,761.5 241.5,768.3 243.1,779.9 255.1,772.0 259.8,779.3 258.3,782.7 267.7,784.2 282.7,781.1 273.6,779.6 271.6,772.6 263.6,771.3 264.0,768.6 267.3,768.5 265.8,761.9 271.8,760.4 272.7,752.9ZM242.5,744.2 234.7,743.3 229.5,749.1 242.5,744.2ZM337.5,750.3 319.2,739.2 306.7,744.6 302.9,750.3 286.0,759.1 292.0,772.7 298.8,776.8 299.5,782.8 315.9,793.5 316.2,797.5 306.5,797.1 305.8,810.4 309.8,820.3 308.2,822.9 313.7,829.2 317.9,830.2 330.0,827.2 333.7,832.2 333.0,837.7 342.5,839.1 351.5,837.1 352.1,834.6 367.7,836.7 371.2,823.4 368.0,818.2 369.7,810.5 374.1,810.3 379.4,814.6 396.5,815.0 400.1,817.9 397.4,824.3 390.5,824.1 389.0,826.8 393.9,829.5 388.3,838.7 392.0,840.0 392.3,845.7 434.2,874.5 453.3,843.2 463.5,819.1 474.7,804.5 465.5,802.6 462.0,808.4 452.7,804.2 453.3,807.8 447.5,808.4 448.6,815.5 443.5,823.1 437.4,825.6 432.3,822.7 432.1,817.8 429.8,817.0 429.9,809.5 426.8,808.7 428.1,802.5 416.0,803.2 400.2,798.9 402.2,788.5 415.6,786.6 419.5,779.9 418.7,767.8 405.9,764.2 401.1,769.3 392.8,770.6 392.8,767.8 389.1,766.5 380.7,773.1 379.1,770.9 365.5,777.2 341.1,763.5 337.5,750.3ZM249.4,739.2 250.9,737.4 249.4,735.7 247.1,737.1 249.4,739.2Z"},"cent":{"Ganjam":[638.3,600.5],"Khallikote":[672.6,462.5],"Purushottampur":[505.8,563.5],"Chhatrapur":[546.6,654.1],"Rangeilunda":[487.2,741.3],"Kukudakhandi":[399.7,696.8],"Sheragada":[350.0,558.1],"Hinjilicut":[444.6,606.2],"Kabisuryanagar":[464.1,489.3],"Aska":[357.6,449.7],"Bellaguntha":[335.3,316.9],"Buguda":[464.5,324.8],"Polasara":[508.6,393.1],"Beguniapada":[602.7,430.8],"Jagannathprasad":[405.6,153.6],"Surada":[158.3,401.5],"Bhanjanagar":[253.5,189.1],"Dharakote":[271.6,476.1],"Sanakhemundi":[283.6,603.1],"Digapahandi":[282.0,708.9],"Patrapur":[258.2,873.9],"Chikiti":[366.7,806.8]},"dealers":[{"name":"Sabita Traders","brand":"John Deere","status":"Sabita","block":"Rangeilunda","lat":19.3077889,"lon":84.8460262,"xy":[489.5,707.4]},{"name":"Balaji Motors","brand":"Mahindra","status":"Listed","block":"Rangeilunda","lat":19.2670615,"lon":84.7738198,"xy":[440.1,736.9]},{"name":"Padmalaya Tractors","brand":"Swaraj","status":"Listed","block":"Rangeilunda","lat":19.3262528,"lon":84.7669549,"xy":[435.4,693.9]},{"name":"Sree Achyut Automobiles","brand":"Sonalika","status":"Listed","block":"Rangeilunda","lat":19.2670231,"lon":84.7731524,"xy":[439.6,737.0]},{"name":"Jay Laxmi Agro Agency","brand":"Powertrac","status":"Listed","block":"Chhatrapur","lat":19.3242325,"lon":84.8740079,"xy":[508.6,695.4]},{"name":"Jagat Janani Automotives","brand":"Solis Yanmar","status":"Listed","block":"Kukudakhandi","lat":19.330841,"lon":84.807374,"xy":[463.0,690.6]},{"name":"Utkal Motors","brand":"Eicher","status":"Listed","block":"Rangeilunda","lat":19.309608,"lon":84.847836,"xy":[490.7,706.0]},{"name":"Sree Balaji Motors","brand":"Mahindra","status":"Listed","block":"Aska","lat":19.6217917,"lon":84.6603698,"xy":[362.4,479.2]},{"name":"Usha Kiran Agencies","brand":"New Holland","status":"Listed","block":"Rangeilunda","lat":19.319472,"lon":84.784444,"xy":[447.3,698.9]},{"name":"Bhubaneswari Motors","brand":"Swaraj","status":"Listed","block":"Bhanjanagar","lat":19.9278834,"lon":84.5683715,"xy":[299.4,256.7]},{"name":"Vivekananda Enterprises","brand":"Swaraj","status":"Listed","block":"Dharakote","lat":19.5996261,"lon":84.6325974,"xy":[343.4,495.3]},{"name":"Saroj Tractors","brand":"Sonalika","status":"Listed","block":"Bhanjanagar","lat":19.932634,"lon":84.5693597,"xy":[300.1,253.3]},{"name":"Arya Mototech Private Limited","brand":"Massey Ferguson","status":"Listed","block":"Sheragada","lat":19.53012,"lon":84.709931,"xy":[396.3,545.8]},{"name":"Deutz-Fahr Tractor Showroom","brand":"Deutz-Fahr","status":"Listed","block":"Aska","lat":19.6246796,"lon":84.6853706,"xy":[379.5,477.1]},{"name":"Anuradha Tractors","brand":"Kubota","status":"Needs confirmation","block":"Rangeilunda","lat":19.3193663,"lon":84.7849421,"xy":[447.7,698.9]},{"name":"Mahindra tractor showroom Bhanjanagar","brand":"Mahindra","status":"Needs confirmation","block":"Bhanjanagar","lat":19.9319452,"lon":84.569038,"xy":[299.9,253.8]},{"name":"Rashmi Agro","brand":"VST","status":"Needs confirmation","block":"Rangeilunda","lat":19.3206686,"lon":84.7717282,"xy":[438.6,698.0]},{"name":"Arya Automobiles","brand":"Massey Ferguson","status":"Needs confirmation","block":"Rangeilunda","lat":19.3187804,"lon":84.8624133,"xy":[500.7,699.4]},{"name":"Ashok Motors","brand":"Massey Ferguson","status":"Needs confirmation","block":"Aska","lat":19.6103529,"lon":84.6693719,"xy":[368.6,487.5]},{"name":"Sree Keshab Motors","brand":"John Deere","status":"Other JD listing","block":"Rangeilunda","lat":19.3198745,"lon":84.8633568,"xy":[501.4,698.6]}]}};
+const $=s=>document.querySelector(s), fmt=n=>n.toLocaleString('en-IN');
+const TABS=[['brief','Owner brief'],['map','Block map'],['sabita','Our own sales'],['market','The market'],['targets','75 / 100 target'],['actions','What to do'],['check','Checks on earlier work'],['sources','Sources and words']];
+const tl=$('#tablist');
+TABS.forEach(([id,label])=>{const b=document.createElement('button');b.type='button';b.id='tab-'+id;b.setAttribute('role','tab');b.textContent=label;b.onclick=()=>{show(id);try{history.replaceState(null,'','#'+id)}catch(e){location.hash=id}};tl.appendChild(b)});
+function show(id){if(!TABS.some(t=>t[0]===id))id='brief';TABS.forEach(([t])=>{$('#t-'+t).classList.toggle('on',t===id);$('#tab-'+t).setAttribute('aria-selected',t===id)});window.scrollTo(0,0)}
+function fromHash(){show((location.hash||'').replace('#','')||'brief')}
+window.addEventListener('hashchange',fromHash);
+
+/* ---------- small chart helpers ---------- */
+const NS='http://www.w3.org/2000/svg';
+function el(tag,attrs,txt){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(txt!=null)e.textContent=txt;return e}
+function vbars(id,title,rows,opt={}){ // rows:[{l,v,c,sub}]
+  const W=560,H=opt.h||300,L=14,R=14,T=54,B=opt.sub?52:34,max=Math.max(...rows.map(r=>r.v))*1.12||1;
+  const s=el('svg',{viewBox:`0 0 ${W} ${H}`,role:'img','aria-label':title});
+  s.appendChild(el('text',{x:L,y:22,'font-size':17,'font-weight':700},title));
+  if(opt.subtitle)s.appendChild(el('text',{x:L,y:42,class:'ax'},opt.subtitle));
+  const bw=(W-L-R)/rows.length;
+  s.appendChild(el('line',{x1:L,x2:W-R,y1:H-B,y2:H-B,stroke:'#8A8A80'}));
+  rows.forEach((r,i)=>{const h=(H-T-B)*r.v/max,x=L+i*bw+bw*.14,w=bw*.72,y=H-B-h;
+    const rc=el('rect',{x,y,width:w,height:Math.max(h,0),fill:r.c||'#8E948A',rx:2});rc.appendChild(el('title',{},`${r.l}: ${fmt(r.v)}`));s.appendChild(rc);
+    if(!opt.nolabel||r.show)s.appendChild(el('text',{x:x+w/2,y:y-6,'text-anchor':'middle','font-size':rows.length>14?11.5:14,'font-weight':700},fmt(r.v)));
+    s.appendChild(el('text',{x:x+w/2,y:H-B+17,'text-anchor':'middle',class:'ax'},r.l));
+    if(r.sub)s.appendChild(el('text',{x:x+w/2,y:H-B+34,'text-anchor':'middle',class:'ax'},r.sub));
+  });
+  $('#'+id).appendChild(s);
+}
+function hbars(id,title,rows,opt={}){
+  const W=560,rh=opt.rh||30,L=opt.left||170,R=60,T=opt.subtitle?54:36,H=T+rows.length*rh+8,max=Math.max(...rows.map(r=>r.v))||1;
+  const s=el('svg',{viewBox:`0 0 ${W} ${H}`,role:'img','aria-label':title});
+  s.appendChild(el('text',{x:8,y:22,'font-size':17,'font-weight':700},title));
+  if(opt.subtitle)s.appendChild(el('text',{x:8,y:42,class:'ax'},opt.subtitle));
+  rows.forEach((r,i)=>{const y=T+i*rh,w=(W-L-R)*r.v/max;
+    s.appendChild(el('text',{x:L-8,y:y+rh*.62,'text-anchor':'end','font-size':14.5},r.l));
+    const rc=el('rect',{x:L,y:y+5,width:Math.max(w,1),height:rh-11,fill:r.c||'#8E948A',rx:2});rc.appendChild(el('title',{},`${r.l}: ${fmt(r.v)}`));s.appendChild(rc);
+    s.appendChild(el('text',{x:L+w+6,y:y+rh*.62,'font-size':14.5,'font-weight':700},fmt(r.v)+(r.t||'')));
+  });
+  $('#'+id).appendChild(s);
+}
+const MON=['J','F','M','A','M','J','J','A','S','O','N','D'], MONL=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const JD='#367C2B', MUTE='#8E948A', HI='#1F5F8B';
+
+/* ---------- Sabita charts ---------- */
+const S=D.sabita;
+vbars('c-coy','Tractors sold by contract year (Nov to Oct)',S.by_coy.map(r=>({l:r.coy,v:r.units,c:r.coy==='2021-22'?'#C3C6BE':JD,sub:r.coy==='2021-22'?'from Jun only':''})),{sub:true,subtitle:'Sabita sales register · 83 dated sales'});
+vbars('c-smonth','Our sales by calendar month, all years added',S.by_month.map((v,i)=>({l:MONL[i],v,c:i===6?JD:MUTE})),{subtitle:'Sabita sales register · Jun 2022 to Oct 2026'});
+hbars('c-model','Tractors sold by model family',S.model.map(r=>({l:r.model,v:r.units,c:r.model==='5045D'?JD:MUTE})),{subtitle:'Sabita sales register · 84 tractors',left:80});
+hbars('c-route','How the buyer paid',['Not recorded','Bank / other lender','John Deere Financial','Cash'].map(k=>({l:k,v:S.route[k]||0,c:k==='Not recorded'?'#DB6A45':MUTE})),{subtitle:'Sabita sales register · 84 tractors'});
+(function(){const located=D.blocks.reduce((a,b)=>a+b.sales,0);
+ hbars('c-place','Where the buyer lives, as written in the register',[{l:'Placed in a Ganjam block',v:located,c:JD},{l:'Ganjam, block not clear',v:S.place['Ganjam district, block unclear']||0},{l:'Passed to other dealers',v:S.place['Other dealer / trade']||0},{l:'Outside Ganjam',v:S.place['Outside Ganjam']||0},{l:'No address',v:S.place['Not stated']||0}],{subtitle:'Sabita sales register · 84 tractors',left:200});})();
+vbars('c-ibyear','John Deere tractors on the owner list, by year sold',Object.entries(D.ib.by_year).map(([y,v])=>({l:"'"+y.slice(2),v,c:(+y)<=2015?JD:MUTE})),{subtitle:'John Deere owner list · 346 tractors · green = 8 or more years old in Oct 2023',h:260});
+
+/* ---------- Market charts ---------- */
+const V=D.vahan;
+vbars('c-vmonth','Farm tractors registered each month, both RTOs',V.monthly.map((r,i)=>({l:(i%3===0)?MONL[+r.m.slice(5)-1]+" '"+r.m.slice(2,4):'',v:r.od07+r.od32,c:r.m>='2025-10'?HI:'#A9BFD0',show:(r.od07+r.od32)>=180})),{subtitle:'Vahan · Oct 2024 to Sep 2026 · darker = latest 12 months',nolabel:true});
+hbars('c-vbrand','Registrations by brand, Oct 2025 to Sep 2026',V.by_brand.slice().sort((a,b)=>b.latest-a.latest).map(r=>({l:r.brand,v:r.latest,c:r.brand==='John Deere'?JD:MUTE,t:'  ('+(100*r.latest/1353).toFixed(1)+'%)'})),{subtitle:'Vahan · Ganjam and Bhanjanagar RTOs · 1,353 in all',left:130});
+vbars('c-dbt','Subsidised tractors supplied in Ganjam',D.dbt_year.map(r=>({l:r.fy,v:r.units,c:HI,sub:Math.round(100*r.w4/r.units)+'% were 4WD'})),{sub:true,subtitle:'Odisha FarmDBT · by financial year (Apr to Mar)'});
+hbars('c-dbtbrand','Subsidised tractors by brand, three years',D.dbt_brand.map(r=>({l:r.brand,v:r['2023-24']+r['2024-25']+r['2025-26'],c:r.brand==='John Deere'?JD:MUTE})),{subtitle:'Odisha FarmDBT · 2023-24 to 2025-26 · 1,625 in all',left:130});
+(function(){const vm=Array(12).fill(0);V.monthly.forEach(r=>vm[+r.m.slice(5)-1]+=r.od07+r.od32);
+ const o={h:230,nolabel:true};
+ vbars('c-s1','All registrations',vm.map((v,i)=>({l:MON[i],v,c:[6,7].includes(i)?HI:MUTE,show:[6,7,11].includes(i)})),{...o,subtitle:'Vahan · 24 months · 2,437'});
+ vbars('c-s2','Subsidised deliveries',D.dbt_month.map((v,i)=>({l:MON[i],v,c:[7,11,0].includes(i)?HI:MUTE,show:[7,11,0].includes(i)})),{...o,subtitle:'FarmDBT · 3 years · 1,625'});
+ vbars('c-s3','Our own sales',S.by_month.map((v,i)=>({l:MON[i],v,c:i===6?JD:MUTE,show:[6,10,11,0].includes(i)})),{...o,subtitle:'Sabita register · 83 dated sales'});})();
+vbars('c-target','Our sales each contract year, against the two targets',[...S.by_coy.filter(r=>r.coy!=='2021-22').map(r=>({l:r.coy,v:r.units,c:JD})),{l:'Target',v:75,c:'#E3C400',sub:'base'},{l:'Target',v:100,c:'#B79C00',sub:'stretch'}],{sub:true,subtitle:'Sabita sales register; targets as set with John Deere for Nov 2026 to Oct 2027'});
+
+/* ---------- Map ---------- */
+const B=D.blocks, G=D.geo, byName=Object.fromEntries(B.map(b=>[b.block,b]));
+B.forEach(b=>{b.d26=b.dbt['2025-26'];b.perha=+(b.d26/b.paddy_ha*1000).toFixed(1)});
+const RAGC={Green:'var(--g)',Amber:'var(--a)',Red:'var(--r)',Grey:'var(--grey)'};
+const MODES={
+ rag:{title:'Two blocks are strong on both measures; most blocks are strong on only one',cap:'Colour = opportunity status by the rule below. Dot = evidence strength. Sources: Odisha FarmDBT 2025-26 and AgriSnet Farmer IDs, pulled 27 to 28 Nov 2026.'},
+ d26:{title:'Khallikote and Digapahandi lead; five blocks took over a third of subsidised purchases',unit:'tractors',cap:'Subsidised tractors supplied to farmers of each block, Apr 2025 to Mar 2026. Excludes cash and loan-only purchases. Source: Odisha FarmDBT.'},
+ reach:{title:'The longest lists of named farmers are in Sanakhemundi, Digapahandi, Polasara and Dharakote',unit:'farmers',cap:'Farmers who bought a rotavator, power tiller or reaper on subsidy since 2024 but no subsidised tractor. A name is a lead, not purchase intent. Source: FarmDBT matched to Farmer IDs.'},
+ rate:{title:'Khallikote and Digapahandi farmers bought subsidised tractors about three times as often as Sheragada or Surada farmers',unit:'per 1,000 farmers',cap:'Subsidised tractors supplied in 2025-26 per 1,000 Farmer IDs. This is one year of purchases, not tractors owned. Sources: FarmDBT, AgriSnet.'},
+ perha:{title:'Against paddy land, Khallikote stands out',unit:'per 1,000 ha paddy',cap:'Subsidised tractors supplied in 2025-26 per 1,000 hectares of paddy (2017-18 area, an old figure). Sources: FarmDBT; DES Odisha.'},
+ farmers:{title:'Surada and Jagannathprasad have the most registered farmers',unit:'farmers',cap:'Farmers with a generated Farmer ID, groups removed. A farmer count is not purchase intent. Source: AgriSnet Odisha, pulled 27 to 28 Nov 2026.'},
+ ib:{title:'Our older John Deere owners are most numerous around Berhampur',unit:'owners',cap:'John Deere tractors on the owner list by the owner’s tehsil, sold 2008 to Sep 2023. Includes the earlier dealership. Three years out of date.'},
+ sales:{title:'Our recent sales are spread thinly: no block has more than 7',unit:'sales',cap:'Sales from our register that could be placed in a block (56 of 84). A minimum, because 14 addresses do not name a block. Jun 2022 to Oct 2026.'}
+};
+const svg=$('#map');svg.setAttribute('viewBox',`-6 -6 ${G.w+12} ${G.h+12}`);
+let mode='rag',sel='Digapahandi';
+const SHORT={Jagannathprasad:'Jagannath-prasad',Kabisuryanagar:'Kabisurya-nagar',Purushottampur:'Purushottam-pur'};
+function seqColor(v,max){const t=max?v/max:0;return `rgba(31,95,139,${(0.12+0.83*t).toFixed(2)})`}
+function draw(){
+ svg.innerHTML='';const m=MODES[mode],max=mode==='rag'?0:Math.max(...B.map(b=>b[mode]));
+ B.forEach(b=>{const p=el('path',{d:G.paths[b.block],class:'blk'+(b.block===sel?' sel':''),fill:mode==='rag'?RAGC[b.rag]:seqColor(b[mode],max),tabindex:0,role:'button','aria-label':b.block+(mode==='rag'?', '+b.rag+', evidence '+b.conf:', '+b[mode]+' '+m.unit)});
+   p.addEventListener('click',()=>pick(b.block));p.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(b.block)}});svg.appendChild(p)});
+ const selP=svg.querySelector('path.sel');if(selP)svg.appendChild(selP);
+ B.forEach(b=>{const [x,y]=G.cent[b.block];const parts=(SHORT[b.block]||b.block).split('-');
+   parts.forEach((t,i)=>svg.appendChild(el('text',{x,y:y-4+i*16-(parts.length-1)*8},t+(i<parts.length-1?'-':''))));
+   const y2=y+14+(parts.length-1)*8;
+   if(mode==='rag'){svg.appendChild(el('circle',{cx:x,cy:y2-2,r:5.5,fill:b.conf==='Medium'?'#27251F':'#fff',stroke:'#27251F','stroke-width':2,'pointer-events':'none'}))}
+   else{const dark=max&&b[mode]/max>0.55;const t=el('text',{x,y:y2+2,class:'v'},fmt(b[mode]));svg.appendChild(t)}
+ });
+ if($('#showDealers').checked){G.dealers.forEach(d=>{const [x,y]=d.xy;const own=d.status==='Sabita';
+   const c=el(own?'rect':'circle',own?{x:x-7,y:y-7,width:14,height:14,fill:'#FFDE00',stroke:'#27251F','stroke-width':2.5}:{cx:x,cy:y,r:6,fill:d.status==='Listed'?'#27251F':'#fff',stroke:'#27251F','stroke-width':2});
+   c.appendChild(el('title',{},`${d.name} (${d.brand}) · ${own?'our showroom':d.status==='Listed'?'listed, not visited':d.status==='Other JD listing'?'old John Deere listing':'needs confirmation'}`));svg.appendChild(c)})}
+ $('#mapTitle').textContent=m.title;$('#mapCap').textContent=m.cap+' Boundaries: Bhuvan via india-geodata.';
+ const lg=$('#legend');
+ if(mode==='rag')lg.innerHTML='<span><i class="sw" style="background:var(--g)"></i>Green</span><span><i class="sw" style="background:var(--a)"></i>Amber</span><span><i class="sw" style="background:var(--r)"></i>Red</span><span><i class="dot Medium"></i>Medium evidence</span><span><i class="dot Low"></i>Low evidence</span>';
+ else lg.innerHTML=`<span><i class="sw" style="background:${seqColor(0,1)}"></i>fewer</span><span><i class="sw" style="background:${seqColor(.5,1)}"></i></span><span><i class="sw" style="background:${seqColor(1,1)}"></i>more (highest ${fmt(max)} ${m.unit})</span>`;
+ if($('#showDealers').checked)lg.innerHTML+='<span><i class="sw" style="background:#FFDE00;border:2px solid #27251F"></i>Our showroom</span><span><i class="dot Medium"></i>Listed dealer, not visited</span><span><i class="dot Low"></i>Needs confirmation</span>';
+}
+function why(b){const d=b.t_demand,r=b.t_reach,w={top:'top third',middle:'middle third',bottom:'bottom third'};
+ return `Purchases last year are in the ${w[d]} of blocks (${b.d26}). Named farmers are in the ${w[r]} (${b.reach}).`}
+function nextStep(b){
+ if(b.rag==='Green')return 'Field test now: village visits to named farmers and demo days hosted by our existing owners.';
+ if(b.rag==='Red')return b.block==='Rangeilunda'?'Our home block. Keep serving walk-ins and the '+b.ib+' owners on our list; no extra field effort for now.':'Lower priority under these two measures. Keep answering enquiries; no extra field effort for now.';
+ if(b.t_demand==='top')return 'Farmers here buy, but our list of names is short. Find buyers through existing owners, village agents and the mela.';
+ if(b.t_reach==='top')return 'Many named farmers, fewer tractor purchases so far. Screen by phone or agent before spending travel.';
+ return 'Serve from the showroom for now. Review when enquiry records exist.';}
+function doubt(b){const a=[];
+ if(b.conf==='Low'){if(b.sales_recent<1)a.push('no sale of ours placed here since Nov 2024');if(b.ib<5)a.push('fewer than 5 owners on our list');if(b.verify_share>=0.15)a.push(Math.round(b.verify_share*100)+'% of name matches need checking')}
+ a.push('no enquiry record');a.push('cash and loan-only buyers not counted');return a.join('; ')+'.'}
+function compText(b){const o=b.outlets.filter(d=>d.status!=='Other JD listing');if(!o.length)return 'No dealer listing found. This is not proof that no one sells here.';
+ return o.map(d=>`${d.name} (${d.brand}${d.status==='Listed'?'':', needs confirmation'})`).join('; ')+'. Listed online, not visited.'}
+function pick(name){sel=name;draw();panel();document.querySelectorAll('#blockTable tr.pick').forEach(r=>r.classList.toggle('sel',r.dataset.b===name))}
+function panel(){const b=byName[sel],top=Object.entries(b.brands3).slice(0,3).map(([k,v])=>`${k} ${v}`).join(', ');
+ $('#panel').innerHTML=`<div style="display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap"><h3>${b.block}</h3><span class="note">${b.rto==='OD07'?'Ganjam RTO':'Bhanjanagar RTO'}</span></div>
+ <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center"><span class="pill ${b.rag}">${b.rag}</span><span class="conf"><i class="dot ${b.conf}"></i>${b.conf} evidence</span></div>
+ <p>${why(b)}</p>
+ <div class="kv">
+  <div>Farmers with a Farmer ID</div><div>${fmt(b.farmers)}</div>
+  <div>Subsidised tractors bought, 2025-26</div><div>${b.d26}</div>
+  <div>… in 2023-24 and 2024-25</div><div>${b.dbt['2023-24']} and ${b.dbt['2024-25']}</div>
+  <div>… per 1,000 farmers, 2025-26</div><div>${b.rate.toFixed(1)}</div>
+  <div>… of which 4WD, 2025-26</div><div>${b.w4_26}</div>
+  <div>Named farmers who own a tractor</div><div>${b.segA}</div>
+  <div>Named farmers with tiller or reaper only</div><div>${b.segB}</div>
+  <div>Subsidised tractors by brand, 3 years</div><div style="font-weight:400">${top}</div>
+  <div>John Deere among them</div><div>${b.jd3} of ${b.dbt3}</div>
+  <div>John Deere owners on our list (to Sep 2023)</div><div>${b.ib}</div>
+  <div>Our sales placed here since Jun 2022</div><div>${b.sales}</div>
+  <div>Tractors owned (all brands)</div><div class="na">not available</div>
+  <div>Enquiries and demos</div><div class="na">not measured</div>
+  <div>Travel and service time</div><div class="na">not measured</div>
+ </div>
+ <p><b>Competitors:</b> ${compText(b)}</p>
+ <p><b>Next step:</b> ${nextStep(b)}</p>
+ <p class="note"><b>Main doubts:</b> ${doubt(b)}</p>`}
+function table(){const order={Green:0,Amber:1,Red:2};const rows=B.slice().sort((a,b)=>order[a.rag]-order[b.rag]||b.d26-a.d26);
+ $('#blockTable').innerHTML='<thead><tr><th>Block</th><th>Status</th><th>Evidence</th><th class="n">Farmers</th><th class="n">Subsidised tractors 2025-26</th><th class="n">Per 1,000 farmers</th><th class="n">Named farmers</th><th class="n">Our owners</th><th class="n">Our sales placed</th><th>Listed competitors</th><th>Next step</th><th>Main doubt</th></tr></thead><tbody>'+
+ rows.map(b=>`<tr class="pick" data-b="${b.block}" tabindex="0"><td><b>${b.block}</b></td><td><span class="pill ${b.rag}">${b.rag}</span></td><td><span class="conf"><i class="dot ${b.conf}"></i>${b.conf}</span></td><td class="n">${fmt(b.farmers)}</td><td class="n">${b.d26}</td><td class="n">${b.rate.toFixed(1)}</td><td class="n">${b.reach}</td><td class="n">${b.ib}</td><td class="n">${b.sales}</td><td>${b.outlets.filter(d=>d.status==='Listed').length||'none found'}</td><td style="min-width:230px">${nextStep(b)}</td><td style="min-width:200px">${doubt(b)}</td></tr>`).join('')+'</tbody>';
+ document.querySelectorAll('#blockTable tr.pick').forEach(r=>{const go=()=>{pick(r.dataset.b);$('#mode').scrollIntoView({behavior:'smooth',block:'start'})};r.onclick=go;r.onkeydown=e=>{if(e.key==='Enter')go()}});}
+$('#mode').onchange=e=>{mode=e.target.value;draw()};$('#showDealers').onchange=draw;
+table();pick(sel);fromHash();
+</script>
+</body>
+</html>
