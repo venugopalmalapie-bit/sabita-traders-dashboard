@@ -1,0 +1,470 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Field Sales Pay Decision</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Noto+Sans:wght@400;600;700&display=swap">
+<style>
+:root{
+  --green:#367C2B; --yellow:#FFDE00; --black:#27251F; --lime:#8DC63F; --deep:#1E6B1E;
+  --white:#FFFFFF; --muted-bg:#F4F5F0; --ink-muted:#5C5A52; --border:#D9DACF;
+  --red:#B42318; --red-bg:#FBE9E7; --amber:#B45309; --amber-bg:#FDF1E3; --orange:#E07A1F;
+  --display:"Oswald","Roboto Condensed",Arial,sans-serif; --sans:"Noto Sans",Arial,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--white);color:var(--black);font-family:var(--sans);font-size:17px;line-height:1.55}
+h1,h2,h3{font-family:var(--display);margin:0;text-wrap:balance}
+h2{font-size:34px;line-height:1.2;font-weight:600}
+h3{font-size:22px;line-height:1.3;font-weight:600}
+p{margin:0}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.eyebrow{font-family:var(--display);font-size:14px;letter-spacing:.08em;text-transform:uppercase;font-weight:600}
+.rule{height:8px;background:var(--yellow)}
+section{padding-block:56px}
+section.alt{background:var(--muted-bg)}
+.sec-head{display:flex;flex-direction:column;gap:10px;margin-bottom:28px}
+.tag{display:inline-block;align-self:flex-start;background:var(--yellow);color:var(--black);padding:4px 16px;border-radius:4px;transform:skewX(-8deg)}
+.tag span{display:inline-block;transform:skewX(8deg)}
+.lead{font-size:19px;color:var(--ink-muted);max-width:68ch}
+.num{font-family:var(--display);font-weight:700;line-height:1.05}
+.grid{display:grid;gap:20px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.card{background:var(--white);border:1px solid var(--border);border-radius:8px;padding:24px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.alt .card{background:var(--white)}
+.pill{display:inline-block;background:var(--yellow);color:var(--black);border-radius:999px;padding:3px 12px;font-size:14px;font-weight:700}
+.note{font-size:15px;color:var(--ink-muted)}
+.tbl{overflow-x:auto;border:1px solid var(--border);border-radius:8px;background:var(--white)}
+table{border-collapse:collapse;width:100%;min-width:560px}
+th,td{padding:12px 16px;text-align:left;border-bottom:1px solid var(--border);vertical-align:top}
+th{font-size:14px;color:var(--ink-muted);font-weight:600;background:var(--muted-bg)}
+tr:last-child td{border-bottom:0}
+tr.rec td{background:#EEF6E4}
+.ok{color:var(--green);font-weight:700}.bad{color:var(--red);font-weight:700}.mid{color:var(--amber);font-weight:700}
+ul.ticks{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+ul.ticks li{padding-left:22px;position:relative}
+ul.ticks li::before{content:"";position:absolute;left:4px;top:.62em;width:8px;height:8px;border-radius:2px;background:var(--green)}
+.icon{width:36px;height:36px;flex:none}
+nav.toc{background:var(--black)}
+nav.toc .wrap{display:flex;flex-wrap:wrap;gap:6px 22px;padding-block:12px}
+nav.toc a{color:#E8E8E0;text-decoration:none;font-size:15px;min-height:32px;display:inline-flex;align-items:center}
+nav.toc a:hover{color:var(--yellow)}
+
+/* hero */
+header.hero{background:var(--black);color:var(--white)}
+header.hero .wrap{padding-block:56px 48px;display:flex;flex-direction:column;gap:16px}
+header.hero h1{font-size:clamp(36px,6vw,62px);line-height:1.1;font-weight:700}
+header.hero .eyebrow{color:var(--yellow)}
+header.hero p{font-size:20px;color:#E8E8E0;max-width:62ch}
+.vs{display:flex;align-items:center;gap:24px;flex-wrap:wrap;margin-top:8px}
+.vs .box{display:flex;flex-direction:column}
+.vs .lbl{font-size:15px;color:#C9C9BE;font-weight:600}
+.vs .num{font-size:clamp(44px,7vw,68px)}
+.vs .mid-word{font-family:var(--display);font-size:24px;color:#C9C9BE}
+
+/* compare */
+.opt{padding:0;overflow:hidden}
+.opt .top{padding:22px 24px;border-bottom:1px solid var(--border);display:flex;flex-direction:column;gap:2px}
+.opt .top .num{font-size:52px}
+.opt .body{padding:20px 24px 24px;display:flex;flex-direction:column;gap:14px;flex:1}
+.opt .row{display:flex;justify-content:space-between;gap:12px}
+.opt .row span:first-child{color:var(--ink-muted)}
+.opt .facts{display:flex;flex-direction:column;gap:10px;border-top:1px solid var(--border);padding-top:14px}
+.opt .facts div{display:grid;grid-template-columns:80px minmax(0,1fr);gap:10px}
+.opt .verdict{margin-top:auto;padding:14px 16px;border-radius:4px;font-size:16px;font-weight:600;line-height:1.45}
+.opt.rec{border:3px solid var(--green)}
+.opt.rec .top{background:var(--green);color:var(--white);border-bottom:0}
+
+/* ladder */
+.ladder{display:flex;flex-direction:column;gap:26px}
+.step .head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap}
+.step .head h3{font-size:24px}
+.step .head .num{font-size:38px}
+.track{height:36px;border-radius:4px;background:var(--white);border:1px solid var(--border);margin:8px 0;overflow:hidden}
+.fill{height:100%;border-radius:3px}
+.dark-box{background:var(--black);color:var(--white);border-radius:8px;padding:24px 26px;display:flex;gap:18px;align-items:flex-start;margin-top:30px}
+.dark-box p{color:#E8E8E0}
+
+/* flow */
+.flow{display:grid;grid-template-columns:minmax(0,1fr) 44px minmax(0,1fr) 44px minmax(0,1fr) 44px minmax(0,1.1fr);align-items:start}
+.q{display:flex;flex-direction:column;align-items:center}
+.q .qcard{width:100%;min-height:190px;border:2px solid var(--black);border-radius:8px;padding:20px;background:var(--muted-bg);display:flex;flex-direction:column;gap:8px}
+.q .qcard .k{font-family:var(--display);font-size:16px;color:var(--ink-muted);font-weight:600}
+.q .qcard .t{font-family:var(--display);font-size:24px;line-height:1.3;font-weight:600}
+.q .stem{width:2px;height:22px}
+.q .no{font-size:15px;font-weight:700;padding:4px 0}
+.q .out{width:100%;border-radius:8px;padding:16px 18px;font-size:16px;line-height:1.5}
+.arrow{height:190px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:2px;color:var(--green);font-weight:700;font-size:14px}
+.decision{background:var(--green);color:var(--white);border-radius:8px;padding:24px;display:flex;flex-direction:column;gap:10px}
+.decision .num{font-size:54px}
+
+/* slabs */
+.slabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.slab{background:var(--white);border:1px solid var(--border);border-radius:8px;padding:16px 10px;text-align:center}
+.slab .num{font-size:30px}
+.slab.new{background:var(--lime);border-color:var(--lime)}
+.slab small{display:block;font-size:13px}
+
+/* final */
+.final{background:var(--yellow)}
+.final .wrap{display:flex;flex-direction:column;gap:22px}
+.final h2{font-size:clamp(32px,5vw,48px);font-weight:700}
+.checklist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 28px}
+.checklist label{display:flex;gap:12px;align-items:flex-start;min-height:44px;font-size:17px;cursor:pointer}
+.checklist input{width:22px;height:22px;margin-top:2px;accent-color:var(--green);flex:none}
+footer{background:var(--deep);color:var(--white)}
+footer .wrap{padding-block:32px 40px;display:flex;flex-direction:column;gap:12px;font-size:15px}
+footer a{color:var(--white)}
+footer ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:4px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:var(--ink-muted);margin-top:12px}
+.legend b{color:var(--black)}
+
+@media (max-width:900px){
+  .g3{grid-template-columns:minmax(0,1fr)}
+  .flow{grid-template-columns:minmax(0,1fr)}
+  .arrow{height:auto;flex-direction:row;padding:10px 0}
+  .arrow svg{transform:rotate(90deg)}
+  .q .qcard{min-height:0}
+  .slabs{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (max-width:640px){
+  .g2,.checklist{grid-template-columns:minmax(0,1fr)}
+  .slabs{grid-template-columns:repeat(2,minmax(0,1fr))}
+  h2{font-size:28px}
+  section{padding-block:40px}
+}
+@media print{
+  nav.toc{display:none}
+  section,header.hero,.final{break-inside:avoid-page}
+  body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Decision for Krishna, 10 Dec 2026</div>
+    <h1>Pay new field salesmen ₹14,000, not ₹9,000</h1>
+    <p>Keep the fuel, food and tractor incentive on top. ₹9,000 is below Odisha's legal minimum, makes it hard to hire 6 good people before the Dec–Jan season, and makes them likely to leave once trained. In the worst case, underpaying could cost up to ₹1.4 crore.</p>
+    <div class="vs">
+      <div class="box"><span class="lbl">Planned fixed pay</span><span class="num" style="color:#FF8A7A">₹9,000</span></div>
+      <span class="mid-word">is below</span>
+      <div class="box"><span class="lbl">Odisha legal minimum</span><span class="num" style="color:var(--lime)">₹12,428</span></div>
+      <span class="mid-word">so pay</span>
+      <div class="box"><span class="lbl">Recommended</span><span class="num" style="color:var(--yellow)">₹14,000</span></div>
+    </div>
+  </div>
+</header>
+<div class="rule"></div>
+<nav class="toc" aria-label="Sections">
+  <div class="wrap">
+    <a href="#risks">The 3 risks</a><a href="#law">The law</a><a href="#compare">Compare options</a><a href="#ladder">Worst case</a><a href="#flow">Decision flow</a><a href="#pay">Pay for 8 posts</a><a href="#decide">Decide</a>
+  </div>
+</nav>
+
+<!-- 1. Risks -->
+<section id="risks">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Why ₹9,000 is risky: three reasons</h2>
+    </div>
+    <div class="grid g3">
+      <div class="card">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#367C2B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+        <h3>Risk 1: finding 6 people on time</h3>
+        <p>At ₹9,000 we get fewer and weaker applicants, just when we need people in the field for December and January.</p>
+        <ul class="ticks">
+          <li>Tractor sales jobs in India pay <b>₹14,000–₹35,000</b> fixed, plus incentive, travel and petrol.</li>
+          <li>Ordinary showroom sales jobs in Berhampur pay <b>₹10,000–₹20,000</b>.</li>
+          <li>Our own ads already say <b>₹13,000–₹15,000</b>. ₹9,000 at interview will feel misleading.</li>
+          <li>Experienced Mahindra, Swaraj or Sonalika salesmen earn more and won't move for less.</li>
+        </ul>
+        <p class="note">No Ganjam dealer publishes its incentives. We will learn them by asking experienced candidates in interviews.</p>
+      </div>
+      <div class="card">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#367C2B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg>
+        <h3>Risk 2: keeping them after training</h3>
+        <p>A new salesman sells little in his first months, so the fixed pay is all he takes home while he learns.</p>
+        <ul class="ticks">
+          <li><b>The first months are the danger.</b> He learns models, subsidy and loan steps, with almost no incentive yet.</li>
+          <li><b>When one leaves we lose more than a salary:</b> his training, his farmers, and weeks with nobody in that block.</li>
+          <li><b>Trained people get poached</b> by another dealer offering a little more.</li>
+          <li>A fixed pay he can live on keeps him long enough to sell. Then incentives do the work.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#B42318" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 16H3z"/><path d="M12 10v4"/><path d="M12 17h.01"/></svg>
+        <h3>Risk 3: the law</h3>
+        <p>Paying below the minimum wage is an offence under India's Code on Wages, in force since 21 Nov 2025.</p>
+        <ul class="ticks">
+          <li><b>Back pay:</b> any employee, even one who left, can claim the shortfall for up to 3 years, plus compensation.</li>
+          <li><b>Fine:</b> up to ₹50,000 the first time. A repeat within 5 years: up to 3 months' jail or ₹1 lakh, or both.</li>
+          <li><b>Liable:</b> the firm and the partners in charge.</li>
+          <li><b>Usual start:</b> a complaint from an unhappy ex-salesman, then an inspection.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2. Law table -->
+<section id="law" class="alt">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Odisha minimum wage from 1 Oct 2026</h2>
+      <p class="lead">26 working days a month. ₹9,000 is below even the unskilled level. Fuel and food money are expenses, not wages, so they do not count towards the minimum.</p>
+    </div>
+    <div class="tbl">
+      <table>
+        <thead><tr><th>Skill level</th><th>Per day</th><th>Per month</th><th>₹9,000 short by</th></tr></thead>
+        <tbody>
+          <tr><td>Unskilled</td><td>₹478</td><td><b>₹12,428</b></td><td class="bad">₹3,428</td></tr>
+          <tr><td>Semi-skilled</td><td>₹528</td><td><b>₹13,728</b></td><td class="bad">₹4,728</td></tr>
+          <tr><td>Skilled</td><td>₹578</td><td><b>₹15,028</b></td><td class="bad">₹6,028</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note" style="margin-top:12px">We are not lawyers. The CA should confirm which skill level each post falls in.</p>
+  </div>
+</section>
+
+<!-- 3. Compare -->
+<section id="compare">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Three options for 6 salesmen. Only one is safe and hires well.</h2>
+      <p class="lead">Fixed pay only. Fuel, food and tractor incentive are the same in every option.</p>
+    </div>
+    <div class="grid g3">
+      <div class="card opt">
+        <div class="top"><span class="eyebrow" style="color:var(--ink-muted)">Option A: current plan</span><span class="num">₹9,000</span></div>
+        <div class="body">
+          <div class="row"><span>All 6, a month</span><b>₹54,000</b></div>
+          <div class="row"><span>All 6, a year</span><b>₹6.48 lakh</b></div>
+          <div class="facts">
+            <div><span class="bad">Legal</span><span>No. Below even unskilled.</span></div>
+            <div><span class="bad">Hiring</span><span>Weak. Our ads say ₹13–15k.</span></div>
+            <div><span class="bad">Keeping</span><span>Many quit before first sale.</span></div>
+          </div>
+          <div class="verdict" style="background:var(--red-bg);color:#8A1C12">The ₹2.47 lakh it saves a year against the minimum can be claimed back as back pay, plus fines.</div>
+        </div>
+      </div>
+      <div class="card opt">
+        <div class="top"><span class="eyebrow" style="color:var(--ink-muted)">Option B: legal minimum</span><span class="num">₹12,428</span></div>
+        <div class="body">
+          <div class="row"><span>All 6, a month</span><b>₹74,568</b></div>
+          <div class="row"><span>All 6, a year</span><b>₹8.95 lakh</b></div>
+          <div class="facts">
+            <div><span class="mid">Legal</span><span>Just, if the CA rates the post unskilled.</span></div>
+            <div><span class="mid">Hiring</span><span>Still below what we advertised.</span></div>
+            <div><span class="mid">Keeping</span><span>Easy for rivals to outbid.</span></div>
+          </div>
+          <div class="verdict" style="background:var(--muted-bg)">Fails if the post is rated semi-skilled (₹13,728) or skilled (₹15,028).</div>
+        </div>
+      </div>
+      <div class="card opt rec">
+        <div class="top"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span class="eyebrow">Option C</span><span class="pill">Recommended</span></div><span class="num">₹14,000</span></div>
+        <div class="body">
+          <div class="row"><span>All 6, a month</span><b>₹84,000</b></div>
+          <div class="row"><span>All 6, a year</span><b>₹10.08 lakh</b></div>
+          <div class="facts">
+            <div><span class="ok">Legal</span><span>Yes, above unskilled and semi-skilled.</span></div>
+            <div><span class="ok">Hiring</span><span>Matches our ads and the market floor.</span></div>
+            <div><span class="ok">Keeping</span><span>Enough to live on while learning.</span></div>
+          </div>
+          <div class="verdict" style="background:var(--lime);color:var(--black)">₹30,000 a month (₹3.6 lakh a year) more than A. If our margin per tractor is above ₹15,000, 2 extra tractors a month across all 6 cover it.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. Ladder -->
+<section id="ladder" class="alt">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>What underpaying could cost us: from ₹0 up to ₹1.4 crore</h2>
+      <p class="lead">Each step assumes 3 years at ₹9,000, a shortfall of ₹3,428 a month per person. Bar length is the share of the ₹1.4 crore maximum.</p>
+    </div>
+    <div class="ladder">
+      <div class="step">
+        <div class="head"><h3>Pay at least ₹12,428</h3><span class="num" style="color:var(--green)">₹0</span></div>
+        <div class="track"></div>
+        <p class="note">No claim, no fine. Costs ₹2.47 lakh a year more than ₹9,000 for 6 salesmen.</p>
+      </div>
+      <div class="step">
+        <div class="head"><h3>Likely case, 6 salesmen</h3><span class="num">₹7.9 lakh</span></div>
+        <div class="track"><div class="fill" style="width:6%;min-width:36px;background:var(--yellow)"></div></div>
+        <p class="note">Ex-salesmen complain: back pay ₹7.4 lakh + one fine of ₹50,000.</p>
+      </div>
+      <div class="step">
+        <div class="head"><h3>Worst case, 6 salesmen</h3><span class="num" style="color:var(--amber)">₹84 lakh</span></div>
+        <div class="track"><div class="fill" style="width:60%;background:var(--orange)"></div></div>
+        <p class="note">Back pay ₹7.4 lakh + compensation at 10× ₹74 lakh + fines ₹3 lakh (₹50,000 each).</p>
+      </div>
+      <div class="step">
+        <div class="head"><h3>Worst case, 10 staff</h3><span class="num" style="color:var(--red)">₹1.4 crore</span></div>
+        <div class="track"><div class="fill" style="width:100%;background:var(--red)"></div></div>
+        <p class="note">Back pay ₹12.3 lakh + compensation ₹1.23 crore + fines ₹5 lakh.</p>
+      </div>
+    </div>
+    <div style="margin-top:40px;display:flex;flex-direction:column;gap:14px">
+      <h3 style="font-size:26px">How these three numbers are worked out</h3>
+      <p class="lead" style="font-size:17px">Step 1. The shortfall per person: ₹12,428 (legal minimum) − ₹9,000 (what we pay) = <b>₹3,428 a month</b>. Over 3 years (36 months) that is ₹3,428 × 36 = <b>₹1,23,408 per person</b>, the most one person can claim back.</p>
+      <div class="tbl">
+        <table>
+          <thead><tr><th>Step</th><th>Likely case<br>6 salesmen</th><th>Worst case<br>6 salesmen</th><th>Worst case<br>10 staff</th></tr></thead>
+          <tbody>
+            <tr><td><b>2. Back pay</b><br><span class="note">₹1,23,408 × number of people</span></td><td>× 6 = ₹7,40,448</td><td>× 6 = ₹7,40,448</td><td>× 10 = ₹12,34,080</td></tr>
+            <tr><td><b>3. Compensation</b><br><span class="note">The authority can add up to 10 times the back pay</span></td><td>₹0<br><span class="note">not ordered</span></td><td>10 × ₹7,40,448 = ₹74,04,480</td><td>10 × ₹12,34,080 = ₹1,23,40,800</td></tr>
+            <tr><td><b>4. Fines</b><br><span class="note">Up to ₹50,000 per offence</span></td><td>₹50,000<br><span class="note">one case, one fine</span></td><td>6 × ₹50,000 = ₹3,00,000<br><span class="note">each person a separate offence</span></td><td>10 × ₹50,000 = ₹5,00,000</td></tr>
+            <tr class="rec"><td><b>Total</b></td><td><b>₹7,90,448 ≈ ₹7.9 lakh</b></td><td><b>₹84,44,928 ≈ ₹84 lakh</b></td><td><b>₹1,40,74,880 ≈ ₹1.4 crore</b></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note"><b>What these numbers assume:</b> every underpaid person claims the full 3 years; all are rated unskilled (if the CA rates them semi-skilled, the shortfall is ₹4,728 a month and back pay and compensation rise by about 38%); the minimum stays at the Oct 2026 rate for 3 years; and the 10 staff case means all 10 employees are paid ₹9,000. The 10× compensation and the fine per person are the maximum as we read the Code on Wages; the CA should confirm both.</p>
+    </div>
+    <div style="margin-top:40px;display:flex;flex-direction:column;gap:14px">
+      <h3 style="font-size:26px">What it could cost if caught after 1, 2 or 3 years</h3>
+      <p class="lead" style="font-size:17px">Back pay and compensation grow with every month of underpaying; the fines do not. The first row is what paying ₹9,000 instead of ₹12,428 saves us on 6 salesmen.</p>
+      <div class="tbl">
+        <table>
+          <thead><tr><th>Caught after</th><th>₹9,000 saves us<br>(6 salesmen)</th><th>Likely case<br>6 salesmen</th><th>Worst case<br>6 salesmen</th><th>Worst case<br>10 staff</th></tr></thead>
+          <tbody>
+            <tr><td><b>1 year</b></td><td>₹2.47 lakh</td><td>₹2.97 lakh</td><td>₹30.1 lakh</td><td>₹50.2 lakh</td></tr>
+            <tr><td><b>2 years</b></td><td>₹4.94 lakh</td><td>₹5.44 lakh</td><td>₹57.3 lakh</td><td>₹95.5 lakh</td></tr>
+            <tr><td><b>3 years</b></td><td>₹7.40 lakh</td><td>₹7.90 lakh</td><td>₹84.4 lakh</td><td>₹1.41 crore</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="grid g2">
+        <div class="card"><h3>Likely case: the saving is paid back, plus a fine</h3><p>Back pay returns every rupee we saved, so the real loss is the ₹50,000 fine, plus the cost of weaker hiring and salesmen leaving. Underpaying never comes out ahead.</p></div>
+        <div class="card"><h3>Worst case: 11 to 12 times what we saved</h3><p>After the saving is paid back, the extra loss on 6 salesmen is ₹27.7 lakh after 1 year, ₹52.4 lakh after 2 and ₹77.0 lakh after 3. The longer it runs, the bigger the bill.</p></div>
+      </div>
+      <p class="note">How each cell is built: back pay = ₹3,428 × 12 months × years × people. Likely = back pay + one ₹50,000 fine. Worst = back pay + 10× compensation + ₹50,000 per person. Same assumptions as the table above; the CA should confirm the maximums.</p>
+    </div>
+    <div class="dark-box">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#FFDE00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 16H3z"/><path d="M12 10v4"/><path d="M12 17h.01"/></svg>
+      <div style="display:flex;flex-direction:column;gap:6px">
+        <h3 style="font-size:24px">A repeat within 5 years: up to 3 months' jail</h3>
+        <p>The firm and the partners in charge are liable. This is the worst case, not the likely one. The 10× compensation is the legal maximum as we read the Code on Wages; the CA should confirm it.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. Flow -->
+<section id="flow">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Three questions lead to ₹14,000</h2>
+    </div>
+    <div class="flow">
+      <div class="q">
+        <div class="qcard"><span class="k">Question 1: the law</span><span class="t">Is fixed pay at least ₹12,428?</span></div>
+        <div class="stem" style="background:var(--red)"></div><span class="no" style="color:var(--red)">No (₹9,000)</span><div class="stem" style="background:var(--red)"></div>
+        <div class="out" style="background:var(--red);color:var(--white)"><b>Stop.</b> Breaks Odisha's minimum wage. 3 years' back pay, fines, partners liable.</div>
+      </div>
+      <div class="arrow"><span>Yes</span><svg width="40" height="18" viewBox="0 0 40 18" fill="none" stroke="#367C2B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9h34"/><path d="M29 3l7 6-7 6"/></svg></div>
+      <div class="q">
+        <div class="qcard"><span class="k">Question 2: hiring</span><span class="t">Will 6 good people join before Dec–Jan at this pay?</span></div>
+        <div class="stem" style="background:var(--amber)"></div><span class="no" style="color:var(--amber)">No (at ₹12,428)</span><div class="stem" style="background:var(--amber)"></div>
+        <div class="out" style="background:var(--amber-bg);border:1px solid #E8C59A">Market pays ₹14k–35k; our ads say ₹13–15k. <b>Raise the offer.</b></div>
+      </div>
+      <div class="arrow"><span>Yes</span><svg width="40" height="18" viewBox="0 0 40 18" fill="none" stroke="#367C2B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9h34"/><path d="M29 3l7 6-7 6"/></svg></div>
+      <div class="q">
+        <div class="qcard"><span class="k">Question 3: keeping</span><span class="t">Can he live on it before his first sale?</span></div>
+        <div class="stem" style="background:var(--amber)"></div><span class="no" style="color:var(--amber)">No</span><div class="stem" style="background:var(--amber)"></div>
+        <div class="out" style="background:var(--amber-bg);border:1px solid #E8C59A">He quits or is poached once trained. We lose the training and his farmers.</div>
+      </div>
+      <div class="arrow"><span>Yes</span><svg width="40" height="18" viewBox="0 0 40 18" fill="none" stroke="#367C2B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9h34"/><path d="M29 3l7 6-7 6"/></svg></div>
+      <div class="decision">
+        <span class="pill" style="align-self:flex-start">Decision</span>
+        <span class="num">₹14,000</span>
+        <p>fixed a month, plus fuel for own two-wheeler, food on field days and tractor incentive.</p>
+        <p style="font-size:15px;opacity:.9">Experienced: ₹18,000–25,000.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. Pay for all posts + incentive -->
+<section id="pay" class="alt">
+  <div class="wrap" style="display:flex;flex-direction:column;gap:36px">
+    <div>
+      <div class="sec-head">
+        <h2>Recommended pay for all 8 posts</h2>
+        <p class="lead">Every post stays above the legal minimum, and the incentive stays the main way to earn more.</p>
+      </div>
+      <div class="tbl">
+        <table>
+          <thead><tr><th>Post</th><th>Number</th><th>Fixed pay a month</th><th>On top</th></tr></thead>
+          <tbody>
+            <tr class="rec"><td><b>Field Sales Executive, new</b></td><td>6 (2 each in Berhampur, Aska, Bhanjanagar)</td><td><b>₹14,000</b></td><td>Fuel for own two-wheeler, food on field days, tractor incentive</td></tr>
+            <tr><td>Field Sales Executive, experienced</td><td>Within the 6</td><td>₹18,000–₹25,000, by experience</td><td>Same as above</td></tr>
+            <tr><td>Data Operator – Sales</td><td>1</td><td>₹14,000–₹16,000</td><td>–</td></tr>
+            <tr><td>Driver</td><td>1</td><td>₹15,500–₹18,000</td><td>Food on delivery trips</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div>
+      <div class="sec-head" style="margin-bottom:18px">
+        <h2 style="font-size:28px">Tractor incentive: your slabs, with two small changes</h2>
+      </div>
+      <div class="slabs">
+        <div class="slab"><span class="note">1 tractor</span><div class="num">₹5,000</div><small>keep</small></div>
+        <div class="slab"><span class="note">2 tractors</span><div class="num">₹15,000</div><small>keep</small></div>
+        <div class="slab"><span class="note">3 tractors</span><div class="num">₹25,000</div><small>keep</small></div>
+        <div class="slab new"><span>4 tractors</span><div class="num">₹40,000</div><small>suggested, not ₹50,000</small></div>
+        <div class="slab new"><span>Each after 4</span><div class="num">+₹12,000</div><small>suggested</small></div>
+      </div>
+      <ul class="ticks" style="margin-top:20px;max-width:72ch">
+        <li><b>Smooth the jump at 4.</b> ₹25,000 to ₹50,000 makes salesmen hold deals to next month to reach 4.</li>
+        <li><b>Pay on a clear trigger:</b> when the tractor is delivered and fully paid (or RTO registered), so we never pay on a deal that falls through.</li>
+        <li><b>Decide the bank's payout.</b> Some banks pay the salesman about ₹1,000 per tractor loan. Decide in writing whether he keeps it.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 7. Final -->
+<section id="decide" class="final">
+  <div class="wrap">
+    <span class="eyebrow">Final recommendation</span>
+    <h2>Approve ₹14,000 fixed + fuel + food + tractor incentive for new Field Sales Executives</h2>
+    <p style="font-size:19px;max-width:70ch">It keeps us legal, matches what we have already advertised, gives us a real chance of 6 good people before the season, and costs ₹30,000 a month more than ₹9,000 for all 6. Underpaying risks ₹7.9 lakh in the likely case and up to ₹1.4 crore in the worst.</p>
+    <h3 style="font-size:24px;margin-top:8px">Krishna to decide</h3>
+    <div class="checklist">
+      <label><input type="checkbox"> Fixed pay for a new FSE: ₹14,000 (recommended), or another amount at or above ₹12,428</label>
+      <label><input type="checkbox"> Tractor slabs: per month? 4 tractors ₹40,000 (suggested) or ₹50,000</label>
+      <label><input type="checkbox"> When incentive is paid: on delivery with full payment, or after RTO registration</label>
+      <label><input type="checkbox"> Driver: tractors on the road (right licence needed) or a car or pickup</label>
+      <label><input type="checkbox"> CA confirms the skill level of each post before offer letters go out</label>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <b style="font-family:var(--display);font-size:20px">Sabita Traders, authorised John Deere dealer, Ganjam</b>
+    <p>All ₹ totals are calculated from the rates above (26 working days a month, 3-year claim period). This is not legal advice; the CA should confirm skill levels and penalty limits.</p>
+    <p><b>Sources</b></p>
+    <ul>
+      <li><a href="https://ommcomnews.com/odisha-news/odisha-revises-minimum-wages-workers-across-categories-get-rs-6-daily-hike-from-oct-1/">Odisha minimum wages from 1 Oct 2026 – Ommcom News</a></li>
+      <li><a href="https://www.india-briefing.com/news/india-labor-code-penalties-guide-2025-41211.html/">Code on Wages penalties – India Briefing</a></li>
+      <li><a href="https://www.taxmann.com/post/blog/analysis-the-code-on-wages/">Code on Wages in force and 3-year claim limit – Taxmann</a></li>
+      <li><a href="https://www.glassdoor.co.in/Job/in-sales-executive-tractor-jobs-SRCH_IL.0,2_IN115_KO3,26.htm">Tractor sales jobs pay – Glassdoor India</a></li>
+      <li><a href="https://in.indeed.com/q-executive-tractor-sales-jobs.html">Tractor sales jobs pay – Indeed India</a></li>
+      <li><a href="https://www.workindia.in/jobs/showroom_sales_executive-baidyanath_nagar-berhampur-11331828/">Showroom sales pay in Berhampur – WorkIndia</a></li>
+      <li><a href="https://www.scribd.com/document/1067731817/Tractor-Loan-Product-Indian-Bank-One-Pager-1">Bank payout per tractor loan – Indian Bank one-pager</a></li>
+    </ul>
+  </div>
+</footer>
+</body>
+</html>
