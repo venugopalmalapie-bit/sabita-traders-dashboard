@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Tractor Price Comparison</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Noto+Sans:wght@400;600;700&display=swap">
+<style>
+:root{
+  --green:#367C2B; --yellow:#FFDE00; --black:#27251F; --lime:#8DC63F; --deep:#1E6B1E;
+  --white:#FFFFFF; --muted-bg:#F4F5F0; --ink-muted:#5C5A52; --border:#D9DACF;
+  --red:#B42318; --red-bg:#FBE9E7; --amber:#B45309; --amber-bg:#FDF1E3; --orange:#E07A1F;
+  --display:"Oswald","Roboto Condensed",Arial,sans-serif; --sans:"Noto Sans",Arial,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--white);color:var(--black);font-family:var(--sans);font-size:17px;line-height:1.55}
+h1,h2,h3{font-family:var(--display);margin:0;text-wrap:balance}
+h2{font-size:34px;line-height:1.2;font-weight:600}
+h3{font-size:22px;line-height:1.3;font-weight:600}
+p{margin:0}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.eyebrow{font-family:var(--display);font-size:14px;letter-spacing:.08em;text-transform:uppercase;font-weight:600}
+.rule{height:8px;background:var(--yellow)}
+section{padding-block:56px}
+section.alt{background:var(--muted-bg)}
+.sec-head{display:flex;flex-direction:column;gap:10px;margin-bottom:28px}
+.tag{display:inline-block;align-self:flex-start;background:var(--yellow);color:var(--black);padding:4px 16px;border-radius:4px;transform:skewX(-8deg)}
+.tag span{display:inline-block;transform:skewX(8deg)}
+.lead{font-size:19px;color:var(--ink-muted);max-width:68ch}
+.num{font-family:var(--display);font-weight:700;line-height:1.05}
+.grid{display:grid;gap:20px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.card{background:var(--white);border:1px solid var(--border);border-radius:8px;padding:24px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.alt .card{background:var(--white)}
+.pill{display:inline-block;background:var(--yellow);color:var(--black);border-radius:999px;padding:3px 12px;font-size:14px;font-weight:700}
+.note{font-size:15px;color:var(--ink-muted)}
+.tbl{overflow-x:auto;border:1px solid var(--border);border-radius:8px;background:var(--white)}
+table{border-collapse:collapse;width:100%;min-width:560px}
+th,td{padding:12px 16px;text-align:left;border-bottom:1px solid var(--border);vertical-align:top}
+th{font-size:14px;color:var(--ink-muted);font-weight:600;background:var(--muted-bg)}
+tr:last-child td{border-bottom:0}
+tr.rec td{background:#EEF6E4}
+.ok{color:var(--green);font-weight:700}.bad{color:var(--red);font-weight:700}.mid{color:var(--amber);font-weight:700}
+ul.ticks{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+ul.ticks li{padding-left:22px;position:relative}
+ul.ticks li::before{content:"";position:absolute;left:4px;top:.62em;width:8px;height:8px;border-radius:2px;background:var(--green)}
+.icon{width:36px;height:36px;flex:none}
+nav.toc{background:var(--black)}
+nav.toc .wrap{display:flex;flex-wrap:wrap;gap:6px 22px;padding-block:12px}
+nav.toc a{color:#E8E8E0;text-decoration:none;font-size:15px;min-height:32px;display:inline-flex;align-items:center}
+nav.toc a:hover{color:var(--yellow)}
+
+/* hero */
+header.hero{background:var(--black);color:var(--white)}
+header.hero .wrap{padding-block:56px 48px;display:flex;flex-direction:column;gap:16px}
+header.hero h1{font-size:clamp(36px,6vw,62px);line-height:1.1;font-weight:700}
+header.hero .eyebrow{color:var(--yellow)}
+header.hero p{font-size:20px;color:#E8E8E0;max-width:62ch}
+.vs{display:flex;align-items:center;gap:24px;flex-wrap:wrap;margin-top:8px}
+.vs .box{display:flex;flex-direction:column}
+.vs .lbl{font-size:15px;color:#C9C9BE;font-weight:600}
+.vs .num{font-size:clamp(44px,7vw,68px)}
+.vs .mid-word{font-family:var(--display);font-size:24px;color:#C9C9BE}
+
+/* compare */
+.opt{padding:0;overflow:hidden}
+.opt .top{padding:22px 24px;border-bottom:1px solid var(--border);display:flex;flex-direction:column;gap:2px}
+.opt .top .num{font-size:52px}
+.opt .body{padding:20px 24px 24px;display:flex;flex-direction:column;gap:14px;flex:1}
+.opt .row{display:flex;justify-content:space-between;gap:12px}
+.opt .row span:first-child{color:var(--ink-muted)}
+.opt .facts{display:flex;flex-direction:column;gap:10px;border-top:1px solid var(--border);padding-top:14px}
+.opt .facts div{display:grid;grid-template-columns:80px minmax(0,1fr);gap:10px}
+.opt .verdict{margin-top:auto;padding:14px 16px;border-radius:4px;font-size:16px;font-weight:600;line-height:1.45}
+.opt.rec{border:3px solid var(--green)}
+.opt.rec .top{background:var(--green);color:var(--white);border-bottom:0}
+
+/* ladder */
+.ladder{display:flex;flex-direction:column;gap:26px}
+.step .head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap}
+.step .head h3{font-size:24px}
+.step .head .num{font-size:38px}
+.track{height:36px;border-radius:4px;background:var(--white);border:1px solid var(--border);margin:8px 0;overflow:hidden}
+.fill{height:100%;border-radius:3px}
+.dark-box{background:var(--black);color:var(--white);border-radius:8px;padding:24px 26px;display:flex;gap:18px;align-items:flex-start;margin-top:30px}
+.dark-box p{color:#E8E8E0}
+
+/* flow */
+.flow{display:grid;grid-template-columns:minmax(0,1fr) 44px minmax(0,1fr) 44px minmax(0,1fr) 44px minmax(0,1.1fr);align-items:start}
+.q{display:flex;flex-direction:column;align-items:center}
+.q .qcard{width:100%;min-height:190px;border:2px solid var(--black);border-radius:8px;padding:20px;background:var(--muted-bg);display:flex;flex-direction:column;gap:8px}
+.q .qcard .k{font-family:var(--display);font-size:16px;color:var(--ink-muted);font-weight:600}
+.q .qcard .t{font-family:var(--display);font-size:24px;line-height:1.3;font-weight:600}
+.q .stem{width:2px;height:22px}
+.q .no{font-size:15px;font-weight:700;padding:4px 0}
+.q .out{width:100%;border-radius:8px;padding:16px 18px;font-size:16px;line-height:1.5}
+.arrow{height:190px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:2px;color:var(--green);font-weight:700;font-size:14px}
+.decision{background:var(--green);color:var(--white);border-radius:8px;padding:24px;display:flex;flex-direction:column;gap:10px}
+.decision .num{font-size:54px}
+
+/* slabs */
+.slabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.slab{background:var(--white);border:1px solid var(--border);border-radius:8px;padding:16px 10px;text-align:center}
+.slab .num{font-size:30px}
+.slab.new{background:var(--lime);border-color:var(--lime)}
+.slab small{display:block;font-size:13px}
+
+/* final */
+.final{background:var(--yellow)}
+.final .wrap{display:flex;flex-direction:column;gap:22px}
+.final h2{font-size:clamp(32px,5vw,48px);font-weight:700}
+.checklist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 28px}
+.checklist label{display:flex;gap:12px;align-items:flex-start;min-height:44px;font-size:17px;cursor:pointer}
+.checklist input{width:22px;height:22px;margin-top:2px;accent-color:var(--green);flex:none}
+footer{background:var(--deep);color:var(--white)}
+footer .wrap{padding-block:32px 40px;display:flex;flex-direction:column;gap:12px;font-size:15px}
+footer a{color:var(--white)}
+footer ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:4px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:var(--ink-muted);margin-top:12px}
+.legend b{color:var(--black)}
+
+@media (max-width:900px){
+  .g3{grid-template-columns:minmax(0,1fr)}
+  .flow{grid-template-columns:minmax(0,1fr)}
+  .arrow{height:auto;flex-direction:row;padding:10px 0}
+  .arrow svg{transform:rotate(90deg)}
+  .q .qcard{min-height:0}
+  .slabs{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (max-width:640px){
+  .g2,.checklist{grid-template-columns:minmax(0,1fr)}
+  .slabs{grid-template-columns:repeat(2,minmax(0,1fr))}
+  h2{font-size:28px}
+  section{padding-block:40px}
+}
+@media print{
+  nav.toc{display:none}
+  section,header.hero,.final{break-inside:avoid-page}
+  body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+
+.ladder .step .head h3{font-size:20px}.ladder .step .head .num{font-size:28px}.ladder{gap:14px}.ladder .track{height:22px;margin:4px 0 0}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Decision for Krishna, 10 Dec 2026</div>
+    <h1>Our price is above the government price on every model we checked</h1>
+    <p>Our price list is above the Odisha government portal MRP on all 10 John Deere models we could match, and above Tractor Junction's top price on 8 of the 9 it lists (the 5405 4WD is the exception). A farmer who checks online before visiting may think we overcharge. Recommendation: show the government portal MRP as our upper price.</p>
+    <div class="vs">
+      <div class="box"><span class="lbl">5050D 4WD, our price</span><span class="num" style="color:#FF8A7A">₹10.97 L</span></div>
+      <span class="mid-word">vs portal</span>
+      <div class="box"><span class="lbl">Odisha FarmDBT MRP</span><span class="num" style="color:var(--lime)">₹10.09 L</span></div>
+      <span class="mid-word">vs online</span>
+      <div class="box"><span class="lbl">Tractor Junction</span><span class="num" style="color:var(--yellow)">₹9.57–10.46 L</span></div>
+    </div>
+  </div>
+</header>
+<div class="rule"></div>
+<nav class="toc" aria-label="Sections">
+  <div class="wrap">
+    <a href="#sources">The 4 price sources</a><a href="#table">Model by model</a><a href="#gap">How big the gap is</a><a href="#offportal">Not on the portal</a><a href="#why">Why it matters</a><a href="#options">Options</a><a href="#decide">Decide</a>
+  </div>
+</nav>
+
+<section id="sources">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Where a farmer can see a John Deere price</h2>
+      <p class="lead">Four sources, checked on 10 Dec 2026. They do not measure the same thing, so read each for what it is.</p>
+    </div>
+    <div class="grid g2">
+      <div class="card"><h3>Odisha FarmDBT portal</h3><p>Government-approved MRP for each John Deere model eligible for subsidy, "New MRP w.e.f. 22 Sep 2025". 12 models listed. This is the price the subsidy system works from.</p><p class="note">fmdbt.agriodisha.nic.in → Implement Wise Model Cost Report → Tractor → John Deere. Verified.</p></div>
+      <div class="card"><h3>Our price (dealer price list)</h3><p>The printed John Deere price list in the showroom. Our website shows it rounded up to the next ₹10,000. The date on the printed list is not known.</p><p class="note">From Krishna's price list and sabitatraders.com. Verified against the website on 10 Dec.</p></div>
+      <div class="card"><h3>Tractor Junction</h3><p>National ex-showroom price range ("Price List 2026"). Not Odisha-specific. The range covers variants.</p><p class="note">Read live on 10 Dec 2026. Verified.</p></div>
+      <div class="card"><h3>TractorGuru and TractorGyan</h3><p>TractorGuru showed the same ranges as Tractor Junction on every matched model. TractorGyan's figures are inconsistent (5045D 4WD ₹6.84–7.41 L, below even the 2WD elsewhere), so we do not use it as a benchmark.</p><p class="note">Read on 10 Dec 2026. TractorGuru's brand page has since moved (404).</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="table" class="alt">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Model by model: portal, ours, online</h2>
+      <p class="lead">Ex-showroom tractor price only, before subsidy. "Our price" is the printed list; the website shows it rounded up. Red marks where we are highest.</p>
+    </div>
+    <div class="tbl">
+      <table>
+        <thead><tr><th>Model</th><th>Govt portal MRP</th><th>Our price list</th><th>Our website</th><th>Tractor Junction / TractorGuru</th><th>We are above portal by</th></tr></thead>
+        <tbody>
+          <tr><td><b>5105 2WD</b></td><td>₹6,78,740</td><td class="bad">₹7,35,320</td><td>₹7.40 L</td><td>₹6.53–7.07 L</td><td class="bad">₹56,580 (8.3%)</td></tr>
+          <tr><td><b>5105 4WD</b></td><td>₹7,79,490</td><td class="bad">₹8,71,360</td><td>₹8.80 L</td><td>₹7.87–8.47 L</td><td class="bad">₹91,870 (11.8%)</td></tr>
+          <tr><td><b>5039D</b></td><td>₹6,68,100</td><td class="bad">₹7,54,428</td><td>₹7.60 L</td><td>not listed</td><td class="bad">₹86,328 (12.9%)</td></tr>
+          <tr><td><b>5045D 2WD</b><br><span class="note">portal lists GearPro</span></td><td>₹7,81,400</td><td class="bad">₹8,56,971</td><td>₹8.60 L</td><td>₹7.17–7.86 L</td><td class="bad">₹75,571 (9.7%)</td></tr>
+          <tr><td><b>5045D 4WD</b></td><td>₹9,72,600</td><td class="bad">₹9,99,765</td><td>₹10.00 L</td><td>₹8.32–9.22 L</td><td>₹27,165 (2.8%)</td></tr>
+          <tr><td><b>5050D 4WD</b></td><td>₹10,08,700</td><td class="bad">₹10,97,008</td><td>₹11.00 L</td><td>₹9.57–10.46 L</td><td class="bad">₹88,308 (8.8%)</td></tr>
+          <tr><td><b>3036EN 4WD</b></td><td>₹8,37,690</td><td class="bad">₹9,23,046</td><td>₹9.30 L</td><td>₹7.58–8.16 L</td><td class="bad">₹85,356 (10.2%)</td></tr>
+          <tr><td><b>5310 4WD</b><br><span class="note">portal lists GearPro</span></td><td>₹13,58,000</td><td>₹13,65,747</td><td>₹13.70 L</td><td>₹10.95–12.46 L</td><td>₹7,747 (0.6%)</td></tr>
+          <tr><td><b>5405 4WD</b></td><td>₹14,27,800</td><td>₹14,36,447</td><td>₹14.40 L</td><td>₹13.70–14.74 L</td><td>₹8,647 (0.6%)</td></tr>
+          <tr><td><b>5075E 4WD</b></td><td>₹17,25,400</td><td>₹17,53,631</td><td>₹17.60 L</td><td>₹14.75–15.84 L</td><td>₹28,231 (1.6%)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note" style="margin-top:12px">Where the portal names a variant (GearPro, V3, V15) that may differ from the model on our list, the comparison is approximate. Portal also lists 5045D 4WD GearPro ₹9,86,500 and 5050D 4WD GearPro ₹10,40,000.</p>
+  </div>
+</section>
+
+<section id="gap">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>How big the gap is</h2>
+      <p class="lead">Our price list minus the government portal MRP. Bar length is the share of the largest gap, ₹91,870.</p>
+    </div>
+    <div class="ladder">
+      <div class="step"><div class="head"><h3>5105 4WD</h3><span class="num" style="color:var(--red)">₹91,870</span></div><div class="track"><div class="fill" style="width:100%;background:var(--red)"></div></div></div>
+      <div class="step"><div class="head"><h3>5050D 4WD</h3><span class="num" style="color:var(--red)">₹88,308</span></div><div class="track"><div class="fill" style="width:96%;background:var(--red)"></div></div></div>
+      <div class="step"><div class="head"><h3>5039D</h3><span class="num" style="color:var(--red)">₹86,328</span></div><div class="track"><div class="fill" style="width:94%;background:var(--red)"></div></div></div>
+      <div class="step"><div class="head"><h3>3036EN 4WD</h3><span class="num" style="color:var(--red)">₹85,356</span></div><div class="track"><div class="fill" style="width:93%;background:var(--red)"></div></div></div>
+      <div class="step"><div class="head"><h3>5045D 2WD</h3><span class="num" style="color:var(--red)">₹75,571</span></div><div class="track"><div class="fill" style="width:82%;background:var(--red)"></div></div></div>
+      <div class="step"><div class="head"><h3>5105 2WD</h3><span class="num" style="color:var(--amber)">₹56,580</span></div><div class="track"><div class="fill" style="width:62%;background:var(--orange)"></div></div></div>
+      <div class="step"><div class="head"><h3>5075E 4WD</h3><span class="num">₹28,231</span></div><div class="track"><div class="fill" style="width:31%;background:var(--yellow)"></div></div></div>
+      <div class="step"><div class="head"><h3>5045D 4WD</h3><span class="num">₹27,165</span></div><div class="track"><div class="fill" style="width:30%;background:var(--yellow)"></div></div></div>
+      <div class="step"><div class="head"><h3>5405 4WD</h3><span class="num" style="color:var(--green)">₹8,647</span></div><div class="track"><div class="fill" style="width:9%;background:var(--lime)"></div></div></div>
+      <div class="step"><div class="head"><h3>5310 4WD</h3><span class="num" style="color:var(--green)">₹7,747</span></div><div class="track"><div class="fill" style="width:8%;background:var(--lime)"></div></div></div>
+    </div>
+    <p class="note" style="margin-top:16px">Pattern: the smaller and 2WD models carry the biggest gaps (₹57,000–92,000). The big 4WD models are close to the portal.</p>
+  </div>
+</section>
+
+<section id="offportal" class="alt">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Six models we sell are not on the portal's approved list</h2>
+      <p class="lead">If a model is not approved on FarmDBT, a farmer may not get the subsidy on it. Our website still shows an after-subsidy price for some of these.</p>
+    </div>
+    <div class="tbl">
+      <table>
+        <thead><tr><th>Model</th><th>Our price list</th><th>Our website (MRP / after subsidy)</th><th>Online price</th></tr></thead>
+        <tbody>
+          <tr><td><b>5036D</b></td><td>₹6,63,500</td><td>₹6.70 L / <span class="bad">₹5.50 L</span></td><td>TractorGyan ₹6.62–6.83 L</td></tr>
+          <tr><td><b>5042D</b></td><td>₹7,97,734</td><td>₹8.00 L / <span class="bad">₹6.80 L</span></td><td>Tractor Junction ₹6.78–7.27 L</td></tr>
+          <tr><td><b>5050D 2WD</b></td><td>₹9,21,258</td><td>₹9.30 L / <span class="bad">₹7.80 L</span></td><td>Tractor Junction ₹7.96–8.67 L</td></tr>
+          <tr><td><b>5205D</b></td><td>₹8,73,315</td><td>not shown</td><td>–</td></tr>
+          <tr><td><b>5310E / 5310 2WD</b></td><td>₹10,77,500</td><td>₹10.80 L / <span class="bad">₹9.30 L</span></td><td>Tractor Junction 5310 ₹10.48–12.08 L</td></tr>
+          <tr><td><b>5405E / 5405 2WD</b></td><td>₹10,97,607</td><td>₹11.00 L / <span class="bad">₹9.50 L</span></td><td>–</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note" style="margin-top:12px">Red: an after-subsidy price shown for a model not on the approved list. Krishna to confirm whether these are approved under another name.</p>
+  </div>
+</section>
+
+<section id="why">
+  <div class="wrap">
+    <div class="sec-head"><h2>Why this matters before the season</h2></div>
+    <div class="grid g2">
+      <div class="card"><h3>Farmers compare on their phone first</h3><p>A farmer who sees ₹9.57–10.46 lakh on Tractor Junction and ₹11.00 lakh on our site for the 5050D 4WD may go to another dealer or not call at all. We lose the enquiry before we can explain.</p></div>
+      <div class="card"><h3>The subsidy system uses the portal price</h3><p>Subsidy customers' papers go through FarmDBT, where the approved MRP is public. A customer or officer can see the difference between that and what we quote.</p></div>
+      <div class="card"><h3>Showing a high price to then discount it</h3><p>Listing above the approved MRP and discounting at the counter looks like we inflate and then cut. Competitors can screenshot it, and it does not help our standing with John Deere. There may also be a misleading-pricing risk. This is not legal advice.</p></div>
+      <div class="card"><h3>What we do not know yet</h3><ul class="ticks"><li>The date on our printed price list, and whether John Deere has issued a newer one.</li><li>Which price goes on the invoice for subsidy customers.</li><li>Why the aggregator ranges are lower than the portal on some models (national prices, older lists or variants).</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section id="options" class="alt">
+  <div class="wrap">
+    <div class="sec-head"><h2>Three options for the website price</h2></div>
+    <div class="grid g3">
+      <div class="card opt">
+        <div class="top"><span class="eyebrow" style="color:var(--ink-muted)">Option A</span><h3 style="font-size:26px">Keep our price list</h3></div>
+        <div class="body"><p>No change. Website stays above the portal on every model, and above Tractor Junction on 8 of 9.</p><div class="verdict" style="background:var(--red-bg);color:#8A1C12">Highest price online on most models, and after-subsidy figures on non-approved models.</div></div>
+      </div>
+      <div class="card opt rec">
+        <div class="top"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span class="eyebrow">Option B</span><span class="pill">Recommended</span></div><h3 style="font-size:26px">Show the portal MRP</h3></div>
+        <div class="body"><ul class="ticks"><li>Portal new MRP as our upper price.</li><li>After-subsidy price only on the 12 approved models.</li><li>"Price on request" for the others.</li><li>Negotiate with offers (exchange bonus, finance, accessories, implements), not by cutting an inflated price.</li></ul><div class="verdict" style="background:var(--lime);color:var(--black)">Matches the government price a farmer can check. Within or above the Tractor Junction range on 8 of the 9 models it lists.</div></div>
+      </div>
+      <div class="card opt">
+        <div class="top"><span class="eyebrow" style="color:var(--ink-muted)">Option C</span><h3 style="font-size:26px">No prices online</h3></div>
+        <div class="body"><p>"Price on request" for every model; farmers call or WhatsApp.</p><div class="verdict" style="background:var(--muted-bg)">Avoids the comparison but loses farmers who want a number before calling. The portal and aggregators still show prices.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="decide" class="final">
+  <div class="wrap">
+    <span class="eyebrow">Final recommendation</span>
+    <h2>Use the Odisha portal MRP as our website price, and stop showing subsidy prices on models not approved on the portal</h2>
+    <p style="font-size:19px;max-width:70ch">Our price list is ₹57,000–92,000 above the government price on the 2WD and smaller models. Matching the portal removes the biggest reason a farmer who checks online would not call us.</p>
+    <h3 style="font-size:24px;margin-top:8px">Krishna to decide</h3>
+    <div class="checklist">
+      <label><input type="checkbox"> What date is on our printed price list, and is there a newer John Deere list?</label>
+      <label><input type="checkbox"> Which price goes on the invoice for subsidy customers: our list or the portal MRP?</label>
+      <label><input type="checkbox"> Are the 6 non-portal models approved under another name, or sold without subsidy?</label>
+      <label><input type="checkbox"> Approve Option B: website shows portal MRP, subsidy price only on approved models</label>
+      <label><input type="checkbox"> Approve a one-page offer and discount policy (who can give how much)</label>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <b style="font-family:var(--display);font-size:20px">Sabita Traders, authorised John Deere dealer, Ganjam</b>
+    <p>All prices are ex-showroom, tractor only, before subsidy, as read on 10 Dec 2026. Differences and percentages are calculated. Aggregator prices are national ranges and may not match Odisha prices or the exact variant.</p>
+    <p><b>Sources</b></p>
+    <ul>
+      <li>Odisha FarmDBT portal, Implement Wise Model Cost Report, John Deere tractors (fmdbt.agriodisha.nic.in)</li>
+      <li><a href="https://www.tractorjunction.com/john-deere-tractor/">John Deere Tractor Price List 2026 – Tractor Junction</a></li>
+      <li>TractorGuru and TractorGyan John Deere pages, read 10 Dec 2026</li>
+      <li><a href="https://www.sabitatraders.com/">Sabita Traders website price bands</a></li>
+      <li>Sabita Traders printed John Deere price list (showroom copy)</li>
+    </ul>
+  </div>
+</footer>
+
+</body>
+</html>
