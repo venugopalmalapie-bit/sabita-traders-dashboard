@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f5f7f3">
+  <meta name="description" content="Sabita Traders dealer workspace for tractor subsidy and customer receivables.">
+  <title>Subsidy Receivables · Sabita Traders</title>
+  <link rel="icon" href="./mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./pages-access.js"></script>
+  <meta name="robots" content="noindex, noarchive">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src https://sabita-subsidy-receivables.venug1809.chatgpt.site; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <link rel="stylesheet" href="./pages-access.css">
+</head>
+<body data-hosted="true" data-pages-locked="true">
+  <main id="pages-gate" class="access-layout" aria-labelledby="pages-gate-title">
+    <section class="panel access-card">
+      <img class="access-logo" src="./mark.svg" alt="">
+      <h1 id="pages-gate-title">Sabita Traders dealer workspace</h1>
+      <p>Enter the dealer password to open the live subsidy receivables ledger.</p>
+      <form id="pages-login" class="guest-access-form">
+        <label class="form-field">Dealer password
+          <input id="pages-password" type="password" required autocomplete="current-password" autocapitalize="off" spellcheck="false" maxlength="220">
+        </label>
+        <button type="submit" class="button primary">Open ledger</button>
+      </form>
+      <p id="access-message" role="status"></p>
+      <noscript>Enable JavaScript to open the ledger.</noscript>
+    </section>
+  </main>
+  <a class="skip" href="#main">Skip to content</a>
+  <aside class="sidebar" aria-label="Dealer workspace">
+    <a href="#overview" class="brand"><span class="brand-mark" data-icon="tractor"></span><span><strong>Sabita Traders</strong><small>DEALER WORKSPACE</small></span></a>
+    <nav aria-label="Main navigation">
+      <a class="nav-item" data-view="overview" href="#overview"><span data-icon="grid"></span>Overview</a>
+      <a class="nav-item" data-view="receivables" href="#receivables"><span data-icon="list"></span>Receivables</a>
+      <a class="nav-item" data-view="activity" href="#activity"><span data-icon="clock"></span>Activity</a>
+    </nav>
+    <div class="sidebar-bottom">
+      <a class="source-link" href="https://fmdbt.agriodisha.nic.in/public/chkstatus" target="_blank" rel="noopener"><span class="source-icon" data-icon="landmark"></span><span><strong>Odisha Farm DBT</strong><small>Official permit enquiry</small></span><span data-icon="external"></span></a>
+      <div class="branch"><span class="branch-mark">ST</span><span><strong>Sabita Traders</strong><small>Berhampur, Ganjam</small></span></div>
+    </div>
+  </aside>
+  <main id="main" class="workspace" tabindex="-1">
+    <header class="topbar">
+      <a href="#overview" class="mobile-brand brand"><span class="brand-mark" data-icon="tractor"></span><strong>Sabita Traders</strong></a>
+      <div class="desktop-context"><span data-icon="landmark"></span> Ganjam, Odisha</div>
+      <div class="topbar-right"><button type="button" id="pages-lock" class="button secondary">Lock ledger</button><a id="invite-admin" class="button secondary" hidden>Share access</a><time id="status-date" class="status-date"></time><span id="source-state" class="source-state"><i></i> <span>Portal snapshot</span></span><button type="button" id="settings-button" class="icon-button" title="Refresh settings" aria-label="Refresh settings"><span data-icon="settings"></span></button></div>
+    </header>
+    <div class="content">
+      <div class="page-head">
+        <div><h1 id="page-title">Subsidy receivables</h1><p id="page-subtitle">Track subsidy approvals, bank release and customer collections.</p></div>
+        <div class="page-actions"><button type="button" id="import-button" class="button secondary" hidden><span data-icon="file"></span>Import ledger</button><button type="button" id="add-button" class="button secondary"><span data-icon="plus"></span>Add receivable</button><button type="button" id="refresh-button" class="button primary"><span data-icon="refresh"></span><span>Refresh status</span></button></div>
+      </div>
+      <div id="sync-message" class="sync-message" role="status" hidden></div>
+      <section id="dashboard" aria-label="Portfolio overview">
+        <div class="metrics" id="metrics"></div>
+        <div class="dashboard-grid">
+          <section class="panel bottlenecks" aria-labelledby="bottleneck-title">
+            <header class="panel-head"><div><h2 id="bottleneck-title">Where payment is stuck</h2><p>Dealer follow-up categories. Open a case for the exact portal wording.</p></div><span class="panel-icon" data-icon="chart"></span></header>
+            <div id="breakdown"></div>
+          </section>
+          <section class="panel follow-ups" aria-labelledby="followup-title">
+            <header class="panel-head"><div><h2 id="followup-title">Dealer follow-ups</h2><p>Cases that need a closer look</p></div><span class="panel-icon" data-icon="flag"></span></header>
+            <div id="followups"></div>
+          </section>
+        </div>
+      </section>
+      <section id="ledger" class="panel ledger" aria-labelledby="ledger-title">
+        <header class="panel-head ledger-head"><div><h2 id="ledger-title">Receivables</h2><p id="ledger-summary"></p></div><label class="search"><span data-icon="search"></span><input id="search" type="search" placeholder="Search customer or permit" aria-label="Search customer, permit or block"></label></header>
+        <div id="filters" class="filters" aria-label="Receivables filters"></div>
+        <div id="receivables-table"></div>
+      </section>
+      <section class="panel activity" id="activity" aria-labelledby="activity-title" hidden>
+        <header class="panel-head"><div><h2 id="activity-title">Recent activity</h2><p>Portal checks and dealer updates in the local ledger</p></div><span class="panel-icon" data-icon="clock"></span></header>
+        <div id="activity-list"></div>
+      </section>
+    </div>
+  </main>
+  <nav class="mobile-nav" aria-label="Mobile navigation">
+    <a class="nav-item" data-view="overview" href="#overview"><span data-icon="grid"></span>Overview</a>
+    <a class="nav-item" data-view="receivables" href="#receivables"><span data-icon="list"></span>Receivables</a>
+    <a class="nav-item" data-view="activity" href="#activity"><span data-icon="clock"></span>Activity</a>
+  </nav>
+  <dialog id="case-dialog" class="case-dialog" aria-labelledby="case-name"><div id="case-content"></div></dialog>
+  <dialog id="form-dialog" class="form-dialog" aria-labelledby="form-title"><div id="form-content"></div></dialog>
+  <div id="toast" class="toast" role="status" hidden></div>
+</body>
+</html>
+

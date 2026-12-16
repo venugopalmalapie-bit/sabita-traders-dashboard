@@ -1,0 +1,7 @@
+body[data-pages-locked="true"] > :not(#pages-gate) {
+  display: none;
+}
+
+body:not([data-pages-locked="true"]) > #pages-gate {
+  display: none;
+}
