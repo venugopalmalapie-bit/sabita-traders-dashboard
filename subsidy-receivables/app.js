@@ -1,4 +1,4 @@
-import { dealerFetch } from "./pages-access.js";
+import { dealerFetch } from "./pages-access.js?v=password-only";
 import { groups, order, money, balance, collected, item, doStatus, caseStatus, portfolio, normalizePhone, cleanPermit, permitPattern, applyPortalResults } from "./model.js";
 const paths = {
   tractor:'<circle cx="6" cy="16" r="4"/><circle cx="19" cy="17" r="3"/><path d="M10 17h6l2-7h4M4 12V5h8l4 9M8 5v7m11-2V6M2 12h5"/>',
