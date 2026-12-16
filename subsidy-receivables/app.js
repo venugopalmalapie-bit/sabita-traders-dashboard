@@ -126,7 +126,6 @@ function renderLedger(){
   $("#receivables-table").innerHTML=`<table class="desktop-table"><thead><tr><th scope="col">Customer</th><th scope="col" class="permit-column">Permit number</th><th scope="col">Outstanding</th><th scope="col">Farm DBT wording</th><th scope="col">Dealer follow-up</th><th scope="col" aria-label="Open case"></th></tr></thead><tbody>${data.map(row=>row.desktop).join("")}</tbody></table><div class="mobile-cases">${data.map(row=>row.mobile).join("")}</div>`;
 }
 function render(){
-  $("#invite-admin").hidden=document.body.dataset.owner!=="true";
   $("#import-button").hidden=document.body.dataset.hosted!=="true" || state.revision!==0 || state.rows.length>0;
   if(view==="overview")dashboard();
   if(view==="activity")$("#activity-list").innerHTML=state.activity.map(entry=>`<div class="activity-item"><span class="panel-icon">${icon("clock")}</span><div><strong>${esc(entry.title)}</strong><small>${esc(entry.detail)}</small></div><time class="activity-time" datetime="${esc(entry.at)}">${esc(time(entry.at))}</time></div>`).join("");
