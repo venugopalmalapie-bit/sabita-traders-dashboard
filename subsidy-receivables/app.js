@@ -1,4 +1,4 @@
-import { dealerFetch } from "./pages-access.js?v=password-only";
+import { dealerFetch } from "./pages-access.js?v=customer-calls";
 import { groups, order, money, balance, collected, item, doStatus, caseStatus, portfolio, normalizePhone, cleanPermit, permitPattern, applyPortalResults } from "./model.js";
 const paths = {
   tractor:'<circle cx="6" cy="16" r="4"/><circle cx="19" cy="17" r="3"/><path d="M10 17h6l2-7h4M4 12V5h8l4 9M8 5v7m11-2V6M2 12h5"/>',
@@ -79,6 +79,11 @@ function metric(key,label,amount,caption){
   const group=groups[key];
   return `<button class="metric" type="button" data-filter="${key}"><span class="metric-top"><span class="metric-label">${label}</span><span class="metric-icon ${group.theme}">${icon(group.icon)}</span></span><strong class="metric-value">${money(amount)}</strong><span class="metric-meta">${caption}</span></button>`;
 }
+function callLink(row){
+  const phone=row&&normalizePhone(row.phone||"");
+  if(!phone||!balance(row))return "";
+  return `<a class="button secondary call-link" href="tel:${esc(phone)}" aria-label="Call ${esc(row.customer)}">${icon("phone")} Call</a>`;
+}
 function dashboard(){
   const {totals,outstanding,received,open}=portfolio(state.rows);
   $("#metrics").innerHTML=`<div class="hero"><span class="metric-top"><span class="metric-label">Outstanding receivables</span><span class="metric-icon">${icon("wallet")}</span></span><strong class="metric-value">${money(outstanding)}</strong><span class="metric-meta"><strong>${open} open permits</strong> · ${money(received)} collected</span></div>
@@ -97,7 +102,7 @@ function dashboard(){
     identity&&{title:"Confirm customer identity",context:`${identity.customer} · ${identity.portal?.name||"Name differs"}`,permit:identity.permit,icon:"user",tone:"green"},
     totals.lookup.count&&{title:"Check issued permits",context:`${totals.lookup.count} records need a permit match`,filter:"lookup",icon:"search",tone:""},
   ].filter(Boolean).slice(0,4);
-  $("#followups").innerHTML=tasks.length?tasks.map(task=>`<button type="button" class="followup" ${task.permit?`data-case="${esc(task.permit)}"`:`data-filter="${task.filter}"`}><span class="followup-icon ${task.tone}">${icon(task.icon)}</span><span class="followup-text"><span class="followup-title">${esc(task.title)}</span><span class="followup-context">${esc(task.context)}</span></span><span class="chevron">${icon("chevron")}</span></button>`).join(""):'<p class="empty">No priority follow-ups.</p>';
+  $("#followups").innerHTML=tasks.length?tasks.map(task=>`<div class="followup-row"><button type="button" class="followup" ${task.permit?`data-case="${esc(task.permit)}"`:`data-filter="${task.filter}"`}><span class="followup-icon ${task.tone}">${icon(task.icon)}</span><span class="followup-text"><span class="followup-title">${esc(task.title)}</span><span class="followup-context">${esc(task.context)}</span></span><span class="chevron">${icon("chevron")}</span></button>${task.permit?callLink(current(task.permit)):""}</div>`).join(""):'<p class="empty">No priority follow-ups.</p>';
 }
 function matches(row,key){
   const stage=caseStatus(row).group;
@@ -118,12 +123,13 @@ function renderLedger(){
     const avatar=`<span class="avatar" aria-hidden="true">${esc(initials(row))}</span>`;
     const block=`<span class="customer-meta">${esc(row.block||row.portal?.block||"Block unverified")}</span>`;
     const status=badge(group.detail,group.theme);
+    const call=callLink(row);
     return {
-      desktop:`<tr class="data-row" data-case="${esc(row.permit)}"><td><div class="customer-cell">${avatar}<div><button class="name-link" type="button">${esc(row.customer)}</button>${block}</div></div></td><td class="permit-column"><span class="permit-no">${esc(row.permit)}</span></td><td class="amount">${money(balance(row))}</td><td><span class="portal-quote">${esc(portalLabel)}</span></td><td>${status}</td><td class="table-chevron">${icon("chevron")}</td></tr>`,
-      mobile:`<button class="mobile-case" type="button" data-case="${esc(row.permit)}"><span class="mobile-case-top">${avatar}<span><span class="mobile-case-title">${esc(row.customer)}</span>${block}</span><span class="mobile-amount">${money(balance(row))}</span></span><span class="mobile-case-bottom"><span class="permit-no">${esc(row.permit)}</span>${status}</span>${portalDO?`<span class="customer-meta">Farm DBT <span class="portal-quote">${esc(portalLabel)}</span></span>`:""}</button>`,
+      desktop:`<tr class="data-row" data-case="${esc(row.permit)}"><td><div class="customer-cell">${avatar}<div><button class="name-link" type="button">${esc(row.customer)}</button>${block}</div></div></td><td class="permit-column"><span class="permit-no">${esc(row.permit)}</span></td><td class="amount">${money(balance(row))}</td><td><span class="portal-quote">${esc(portalLabel)}</span></td><td>${status}</td><td class="table-chevron">${call||icon("chevron")}</td></tr>`,
+      mobile:`<div class="mobile-case-row"><button class="mobile-case" type="button" data-case="${esc(row.permit)}"><span class="mobile-case-top">${avatar}<span><span class="mobile-case-title">${esc(row.customer)}</span>${block}</span><span class="mobile-amount">${money(balance(row))}</span></span><span class="mobile-case-bottom"><span class="permit-no">${esc(row.permit)}</span>${status}</span>${portalDO?`<span class="customer-meta">Farm DBT <span class="portal-quote">${esc(portalLabel)}</span></span>`:""}</button>${call}</div>`,
     };
   });
-  $("#receivables-table").innerHTML=`<table class="desktop-table"><thead><tr><th scope="col">Customer</th><th scope="col" class="permit-column">Permit number</th><th scope="col">Outstanding</th><th scope="col">Farm DBT wording</th><th scope="col">Dealer follow-up</th><th scope="col" aria-label="Open case"></th></tr></thead><tbody>${data.map(row=>row.desktop).join("")}</tbody></table><div class="mobile-cases">${data.map(row=>row.mobile).join("")}</div>`;
+  $("#receivables-table").innerHTML=`<table class="desktop-table"><thead><tr><th scope="col">Customer</th><th scope="col" class="permit-column">Permit number</th><th scope="col">Outstanding</th><th scope="col">Farm DBT wording</th><th scope="col">Dealer follow-up</th><th scope="col">Call</th></tr></thead><tbody>${data.map(row=>row.desktop).join("")}</tbody></table><div class="mobile-cases">${data.map(row=>row.mobile).join("")}</div>`;
 }
 function render(){
   $("#import-button").hidden=document.body.dataset.hosted!=="true" || state.revision!==0 || state.rows.length>0;
@@ -348,6 +354,7 @@ async function refresh(ids){
   }
 }
 document.addEventListener("click",event=>{
+  if(event.target.closest('a[href^="tel:"]'))return;
   const target=event.target.closest("[data-filter],[data-ledger-filter],[data-case],[data-close],[data-form],[data-refresh-one]");
   if(!target)return;
   if(target.dataset.filter)openFilter(target.dataset.filter);

@@ -103,8 +103,10 @@ h1{font-size:clamp(27px,3vw,42px);font-weight:760;letter-spacing:-.052em;line-he
 .breakdown-count{font-size:11px;color:var(--muted);white-space:nowrap}
 .breakdown-value{font-weight:750;font-variant-numeric:tabular-nums;font-size:12px;min-width:68px;text-align:right}
 #followups{padding:3px 19px 10px}
-.followup{display:flex;align-items:center;gap:9px;min-height:51px;text-align:left;width:100%;border:0;border-bottom:1px solid #edf0ec;background:none;cursor:pointer;padding:6px 0}
-.followup:last-child{border:0}
+.followup-row{display:flex;align-items:center;gap:8px;border-bottom:1px solid #edf0ec}
+.followup-row:last-child{border-bottom:0}
+.followup{display:flex;flex:1;min-width:0;align-items:center;gap:9px;min-height:51px;text-align:left;border:0;background:none;cursor:pointer;padding:6px 0}
+.call-link{flex:none;min-height:44px}
 .followup:hover .followup-title{color:#25683b;text-decoration:underline}
 .followup-icon{flex:none;width:30px;height:30px;border-radius:9px;background:var(--amber-bg);color:var(--amber);display:grid;place-items:center}
 .followup-icon.violet{background:var(--violet-bg);color:var(--violet)}
@@ -148,6 +150,9 @@ tr:last-child td{border-bottom:0}
 .badge.danger{background:var(--danger-bg);color:var(--danger)}
 .table-chevron{color:#728578}
 .table-chevron .icon{height:15px;width:15px}
+.mobile-case-row{position:relative}
+.mobile-case-row:has(.call-link) .mobile-case{padding-right:96px}
+.mobile-case-row .call-link{position:absolute;right:13px;top:50%;transform:translateY(-50%)}
 .mobile-cases{display:none}
 .empty{padding:21px 18px;color:var(--muted);font-size:13px}
 .activity #activity-list{padding:4px 19px 14px}
