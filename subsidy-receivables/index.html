@@ -7,8 +7,8 @@
   <meta name="description" content="Sabita Traders dealer workspace for tractor subsidy and customer receivables.">
   <title>Subsidy Receivables · Sabita Traders</title>
   <link rel="icon" href="./mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./styles.css?v=customer-calls">
-  <script type="module" src="./pages-access.js?v=customer-calls"></script>
+  <link rel="stylesheet" href="./styles.css?v=refresh-log">
+  <script type="module" src="./pages-access.js?v=refresh-log"></script>
   <meta name="robots" content="noindex, noarchive">
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src https://sabita-subsidy-receivables.venug1809.chatgpt.site; object-src 'none'; base-uri 'none'; form-action 'none'">
@@ -47,11 +47,15 @@
     <header class="topbar">
       <a href="#overview" class="mobile-brand brand"><span class="brand-mark" data-icon="tractor"></span><strong>Sabita Traders</strong></a>
       <div class="desktop-context"><span data-icon="landmark"></span> Ganjam, Odisha</div>
-      <div class="topbar-right"><button type="button" id="pages-lock" class="button secondary">Lock ledger</button><time id="status-date" class="status-date"></time><span id="source-state" class="source-state"><i></i> <span>Portal snapshot</span></span><button type="button" id="settings-button" class="icon-button" title="Refresh settings" aria-label="Refresh settings"><span data-icon="settings"></span></button></div>
+      <div class="topbar-right"><button type="button" id="pages-lock" class="button secondary">Lock ledger</button><span id="source-state" class="source-state"><i></i> <span>Portal snapshot</span></span><button type="button" id="settings-button" class="icon-button" title="Refresh settings" aria-label="Refresh settings"><span data-icon="settings"></span></button></div>
     </header>
     <div class="content">
       <div class="page-head">
-        <div><h1 id="page-title">Subsidy receivables</h1><p id="page-subtitle">Track subsidy approvals, bank release and customer collections.</p></div>
+        <div>
+          <h1 id="page-title">Subsidy receivables</h1>
+          <p id="page-subtitle">Track subsidy approvals, bank release and customer collections.</p>
+          <p class="refresh-log"><strong>Last successful refresh</strong> <time id="last-success-time" hidden></time><span id="last-success-empty">No completed refresh recorded</span></p>
+        </div>
         <div class="page-actions"><button type="button" id="import-button" class="button secondary" hidden><span data-icon="file"></span>Import ledger</button><button type="button" id="add-button" class="button secondary"><span data-icon="plus"></span>Add receivable</button><button type="button" id="refresh-button" class="button primary"><span data-icon="refresh"></span><span>Refresh status</span></button></div>
       </div>
       <div id="sync-message" class="sync-message" role="status" hidden></div>

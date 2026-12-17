@@ -1,5 +1,5 @@
-import { dealerFetch } from "./pages-access.js?v=customer-calls";
-import { groups, order, money, balance, collected, item, doStatus, caseStatus, portfolio, normalizePhone, cleanPermit, permitPattern, applyPortalResults } from "./model.js";
+import { dealerFetch } from "./pages-access.js?v=refresh-log";
+import { groups, order, money, balance, collected, item, doStatus, caseStatus, portfolio, normalizePhone, cleanPermit, permitPattern, applyPortalResults, lastSuccessfulRefresh } from "./model.js?v=refresh-log";
 const paths = {
   tractor:'<circle cx="6" cy="16" r="4"/><circle cx="19" cy="17" r="3"/><path d="M10 17h6l2-7h4M4 12V5h8l4 9M8 5v7m11-2V6M2 12h5"/>',
   grid:'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
@@ -22,7 +22,6 @@ const icon=key=>`<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="curre
 const $=selector=>document.querySelector(selector);
 const esc=value=>String(value??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
 const formatter=new Intl.DateTimeFormat("en-IN",{dateStyle:"medium",timeStyle:"short",timeZone:"Asia/Kolkata"});
-const dateFormatter=new Intl.DateTimeFormat("en-IN",{day:"numeric",month:"short",year:"numeric",timeZone:"Asia/Kolkata"});
 const time=iso=>iso?formatter.format(new Date(iso))+" IST":"Awaiting verification";
 const badge=(label,theme="")=>`<span class="badge ${theme}">${esc(label)}</span>`;
 const initials=row=>row.customer.split(/\s+/).map(word=>word[0]?.toUpperCase()).join("").slice(0,2);
@@ -137,11 +136,13 @@ function render(){
   if(view==="activity")$("#activity-list").innerHTML=state.activity.map(entry=>`<div class="activity-item"><span class="panel-icon">${icon("clock")}</span><div><strong>${esc(entry.title)}</strong><small>${esc(entry.detail)}</small></div><time class="activity-time" datetime="${esc(entry.at)}">${esc(time(entry.at))}</time></div>`).join("");
   else renderLedger();
   $("#source-state").classList.toggle("error",Boolean(sync?.error));
-  $("#source-state span").textContent=busy?"Checking portal":sync?.error?"Check needs attention":state.lastRefresh?"Portal checked":"Portal snapshot";
-  const date=state.lastRefresh||state.activity.at(-1)?.at;
-  $("#source-state").title=date?`Last check ${time(date)}`:"No check recorded";
-  $("#status-date").textContent=date?dateFormatter.format(new Date(date)):"";
-  $("#status-date").dateTime=date||"";
+  const date=lastSuccessfulRefresh(state);
+  $("#source-state span").textContent=busy?"Checking portal":sync?.error?"Check needs attention":date?"Portal checked":"Portal snapshot";
+  const successfulTime=$("#last-success-time");
+  successfulTime.hidden=!date;
+  successfulTime.dateTime=date||"";
+  successfulTime.textContent=date?time(date):"";
+  $("#last-success-empty").hidden=Boolean(date);
   $("#sync-message").hidden=!sync;
   if(sync){$("#sync-message").textContent=sync.message;$("#sync-message").classList.toggle("error",Boolean(sync.error));}
   const refresh=$("#refresh-button");
@@ -314,12 +315,12 @@ async function applyChange(draft,kind,form){
   draft.auto=form.has("auto");
   return {notice:"Refresh settings saved."};
 }
-function mergeResults(draft,results){
-  const outcome=applyPortalResults(draft,results);
-  record(draft,"Official portal checked",outcome.message);
+function mergeResults(draft,results,permits,full){
+  const outcome=applyPortalResults(draft,results,{permits,full});
+  record(draft,full?"Official portal checked":"Individual permit check",outcome.message);
   return outcome;
 }
-async function refresh(ids){
+async function refresh(ids,full=false){
   if(busy||saving||!ids.length)return;
   busy=true;
   sync={message:`Checking ${ids.length} ${ids.length===1?"permit":"permits"} on Odisha Farm DBT.`};
@@ -339,12 +340,13 @@ async function refresh(ids){
       }
       if(!outcome.results)throw new Error("The Windows portal check did not finish in time. The previous results are still shown.");
     }
+    if(!Array.isArray(outcome.results))throw new Error("The portal did not return a complete response.");
     let draft=await getLedger();
-    sync=mergeResults(draft,outcome.results);
+    sync=mergeResults(draft,outcome.results,ids,full);
     try{await persist(draft);}catch(error){
       if(!error.message.includes("another tab"))throw error;
       draft=structuredClone(state);
-      sync=mergeResults(draft,outcome.results);
+      sync=mergeResults(draft,outcome.results,ids,full);
       await persist(draft);
     }
   }catch(error){
@@ -400,22 +402,27 @@ drawer.addEventListener("close",()=>{selected=null;});
 $("#settings-button").addEventListener("click",()=>openForm("settings"));
 $("#import-button").addEventListener("click",()=>openForm("import"));
 $("#add-button").addEventListener("click",()=>openForm("add"));
-$("#refresh-button").addEventListener("click",()=>refresh(state.rows.map(row=>row.permit)));
+$("#refresh-button").addEventListener("click",()=>refresh(state.rows.map(row=>row.permit),true));
 $("#search").addEventListener("input",renderLedger);
 window.addEventListener("hashchange",route);
-window.addEventListener("focus",async()=>{
+async function reloadLedger(){
   if(busy||saving||formDialog.open)return;
   try{
     const next=await getLedger();
-    if(next.revision!==state.revision){state=next;render();if(drawer.open)renderCase();}
+    if(!busy&&!saving&&!formDialog.open&&next.revision>(state.revision??-1)){
+      state=next;render();if(drawer.open)renderCase();
+    }
   }catch{}
-});
+}
+window.addEventListener("focus",reloadLedger);
 let lastAutoAttempt=Date.now();
 setInterval(()=>{
-  if(document.body.dataset.hosted==="true"||!state.auto||document.hidden||busy||saving)return;
+  if(document.hidden||busy||saving)return;
+  if(document.body.dataset.hosted==="true"){reloadLedger();return;}
+  if(!state.auto)return;
   if(Date.now()-Math.max(Date.parse(state.lastRefresh||"1970-01-01"),lastAutoAttempt)<900000)return;
   lastAutoAttempt=Date.now();
-  refresh(state.rows.map(row=>row.permit));
+  refresh(state.rows.map(row=>row.permit),true);
 },60000);
 try{state=await getLedger();}catch(error){sync={error:true,message:error.message};}
 route();

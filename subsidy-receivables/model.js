@@ -85,11 +85,26 @@ export function normalizePhone(value) {
 }
 export const cleanPermit = value => value.trim().toUpperCase().replace(/\s/g,"");
 export const permitPattern = /^[A-Z]{3,6}-TRA-\d{4}\/FID\/20\d{2}-\d{2}$/;
-export function applyPortalResults(draft,results) {
+export function lastSuccessfulRefresh(draft) {
+  if(Number.isFinite(Date.parse(draft.lastSuccessfulRefresh)))return draft.lastSuccessfulRefresh;
+  // Older ledgers only recorded the totals and time in Activity.
+  if(!draft.rows.length)return null;
+  return (draft.activity||[]).find(({title,detail,at})=>{
+    if(!["Official portal checked","Scheduled portal check"].includes(title)||!Number.isFinite(Date.parse(at)))return false;
+    const counts=/^(?:\d{4}-\d{2}-\d{2} \d{2}:\d{2} IST · )?(\d+) matched · (\d+) without a portal record$/.exec(detail);
+    return counts&&Number(counts[1])+Number(counts[2])===draft.rows.length;
+  })?.at||null;
+}
+
+export function applyPortalResults(draft,results,{permits=results.map(result=>result.permit),full=true}={}) {
+  const previousSuccess=lastSuccessfulRefresh(draft);
+  if(previousSuccess)draft.lastSuccessfulRefresh=previousSuccess;
   let matched=0,missing=0,errors=0,retained=0;
+  const expected=new Set(permits);
+  const completed=new Map();
   for(const result of results){
     const row=draft.rows.find(entry=>entry.permit===result.permit);
-    if(!row)continue;
+    if(!row||!expected.has(result.permit))continue;
     if(result.kind==="missing" && row.portal?.kind==="match"){
       row.lastError="The latest enquiry returned no record. The last matching portal result is still shown.";
       missing++;
@@ -105,13 +120,20 @@ export function applyPortalResults(draft,results) {
       }
       row.portal=result;
       delete row.lastError;
+      if(Number.isFinite(Date.parse(result.at)))completed.set(result.permit,Date.parse(result.at));
       if(result.kind==="match")matched++;
       else missing++;
     }else{row.lastError=result.message;errors++;}
   }
   if(matched+missing)draft.lastRefresh=new Date().toISOString();
+  const complete=expected.size>0&&results.length===expected.size&&completed.size===expected.size&&!errors&&!retained;
+  const allPermits=full&&expected.size===draft.rows.length&&draft.rows.every(row=>expected.has(row.permit));
+  if(complete&&allPermits){
+    const checkedAt=Math.max(...completed.values());
+    if(!previousSuccess||checkedAt>Date.parse(previousSuccess))draft.lastSuccessfulRefresh=new Date(checkedAt).toISOString();
+  }
   const message=`${matched} matched · ${missing} without a portal record${errors?` · ${errors} unavailable.`:""}${errors||retained?" Prior matching records retained where available.":""}`;
-  return {message,error:errors>0||retained>0};
+  return {message:!complete&&!errors&&!retained?message+" · Refresh incomplete":message,error:!complete};
 }
 
 

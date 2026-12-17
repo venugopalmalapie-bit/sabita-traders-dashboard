@@ -39,8 +39,8 @@ span[data-icon],.icon{display:inline-flex;align-items:center;justify-content:cen
 .desktop-context{display:flex;align-items:center;gap:8px;color:#5c6d61;font-weight:600;font-size:12px}
 .desktop-context .icon{width:15px;height:15px}
 .topbar-right{display:flex;align-items:center;gap:12px}
-.status-date{color:var(--muted);font-size:11px;font-weight:600;white-space:nowrap}
-@media(max-width:640px){.status-date{display:none}}
+.page-head .refresh-log{display:flex;flex-wrap:wrap;gap:4px 10px;margin-top:10px;font-size:.875rem}
+.refresh-log strong{color:var(--green)}
 .source-state{display:flex;align-items:center;gap:7px;border:1px solid #dce7da;background:#f0f6ee;border-radius:999px;padding:5px 10px;font-size:11px;font-weight:700;color:#3c6148;white-space:nowrap}
 .source-state i{width:7px;height:7px;background:#60934c;border-radius:50%}
 .source-state.error{background:var(--amber-bg);border-color:#f1dfba;color:#84501e}
