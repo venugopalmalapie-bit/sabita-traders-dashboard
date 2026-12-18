@@ -24,7 +24,7 @@ export async function dealerFetch(path, options) {
 }
 
 async function openLedger() {
-  await import("./app.js?v=refresh-log");
+  await import("./app.js?v=hosted-refresh");
   delete document.body.dataset.pagesLocked;
 }
 

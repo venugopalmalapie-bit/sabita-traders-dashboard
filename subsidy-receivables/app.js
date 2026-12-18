@@ -1,4 +1,4 @@
-import { dealerFetch } from "./pages-access.js?v=refresh-log";
+import { dealerFetch } from "./pages-access.js?v=hosted-refresh";
 import { groups, order, money, balance, collected, item, doStatus, caseStatus, portfolio, normalizePhone, cleanPermit, permitPattern, applyPortalResults, lastSuccessfulRefresh } from "./model.js?v=refresh-log";
 const paths = {
   tractor:'<circle cx="6" cy="16" r="4"/><circle cx="19" cy="17" r="3"/><path d="M10 17h6l2-7h4M4 12V5h8l4 9M8 5v7m11-2V6M2 12h5"/>',
@@ -237,7 +237,7 @@ function formFields(kind,row){
       field("Follow-up note (optional)",'<textarea name="evidence" maxlength="400" rows="3" placeholder="Enter what the customer said or the next action."></textarea>');
     case "import": return '<p>Load the approved ledger export into this empty private workspace.</p>'+
       field("Ledger export",'<input type="file" name="snapshot" accept=".json,application/json" required>');
-    case "settings": return document.body.dataset.hosted==="true"?"<p>Automatic checks run at 8 AM, noon, 4 PM and 8 PM India time when the Windows portal checker is online. Use Refresh status for an immediate check.</p>":`<label class="check-row"><input type="checkbox" name="auto" ${state.auto?"checked":""}> Check while the app is open</label><p>Checks run every 15 minutes when this tab is visible. You can also refresh manually or check one permit.</p><p>Customer contacts and dealer updates are stored in the local ledger. Official enquiries use only permit numbers.</p>`;
+    case "settings": return document.body.dataset.hosted==="true"?"<p>Hosted checks are scheduled for 8 AM, noon, 4 PM and 8 PM India time, even when all devices are off. Use Refresh status for an immediate check.</p>":`<label class="check-row"><input type="checkbox" name="auto" ${state.auto?"checked":""}> Check while the app is open</label><p>Checks run every 15 minutes when this tab is visible. You can also refresh manually or check one permit.</p><p>Customer contacts and dealer updates are stored in the local ledger. Official enquiries use only permit numbers.</p>`;
   }
 }
 function openForm(kind){
@@ -338,7 +338,7 @@ async function refresh(ids,full=false){
         outcome=await status.json();
         if(!status.ok)throw new Error(outcome.error);
       }
-      if(!outcome.results)throw new Error("The Windows portal check did not finish in time. The previous results are still shown.");
+      if(!outcome.results)throw new Error("The Farm DBT check did not finish in time. The previous results are still shown.");
     }
     if(!Array.isArray(outcome.results))throw new Error("The portal did not return a complete response.");
     let draft=await getLedger();
